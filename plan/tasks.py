@@ -1,5 +1,5 @@
 #!/usr/bin/env python3
-"""Master launch plan for Adabury School, Faisalabad: every task to open well in April 2028
+"""Master launch plan for Brevo School, Faisalabad: every task to open well in April 2028
 and run a strong first year. Writes tasks.json (seed data for the tracker's database).
 
 Fields: id, ws (workstream), title, note, owner, due (YYYY-MM), pri (High/Medium/Low),
@@ -33,7 +33,7 @@ def t(ws, title, owner, due, pri="Medium", note="", status="Not started", claude
 
 
 # 1 Strategy and funding
-t("strategy", "Brand name, logo and identity", "Founder", "2026-11", "High", "Adabury School; Ghanta Ghar crest approved.", "Done", True)
+t("strategy", "Brand name, logo and identity", "Founder", "2026-11", "High", "Renamed from Adabury to Brevo School in December 2026; Ghanta Ghar crest, colours and uniform unchanged.", "Done", True)
 t("strategy", "Feasibility study, financial model and investor deck", "Founder", "2026-11", "High", "Base case: profit from Year 3, payback Year 8, peak need PKR 20.8 crore.", "Done", True)
 t("strategy", "Update the model with real salaries from the Karachi branches", "Founder", "2026-12", "High", "Replace the assumed PKR 75,000 average teacher salary.", claude=True)
 t("strategy", "Confirm competitor fees by calling Beaconhouse, LGS and Roots Faisalabad", "Founder", "2026-12", "High", "Published figures come from unofficial guides.")
@@ -48,9 +48,9 @@ t("strategy", "Insurance: property, public liability, student accident", "Bursar
 # 2 Legal and governance
 t("legal", "Confirm the legal structure with a tax adviser", "Founder", "2026-12", "High", "Private limited company, AOP or Section 42 non-profit.")
 t("legal", "Register the company with SECP, NTN with FBR", "Founder", "2027-01", "High")
-t("legal", "File trademarks for the Adabury name and crest with IPO Pakistan", "Founder", "2027-01", "High", "Name and crest, in classes for education and printed matter.")
-t("legal", "Register domains (adabury.pk, adabury.com) and apply for adabury.edu.pk", "Founder", "2026-12", "High", ".edu.pk needs PKNIC approval once registered.")
-t("legal", "Reserve @adaburyschool on Instagram, Facebook, YouTube, TikTok, WhatsApp Business", "Admissions", "2026-12", "High")
+t("legal", "File trademarks for the Brevo name and crest with IPO Pakistan", "Founder", "2027-01", "High", "Search first: Brevo is also the name of an international email-marketing company. File for education (class 41) and printed matter; the crest adds protection.")
+t("legal", "Register the web address brevoschool.com (also reserve brevoschool.pk)", "Founder", "2026-12", "High", "brevoschool.com registered by the founder.", "Done")
+t("legal", "Reserve @brevoschool on Instagram, Facebook, YouTube, TikTok, WhatsApp Business", "Admissions", "2026-12", "High")
 t("legal", "Appoint the Board of Governors", "Founder", "2027-03", "High", "Founder (chair), 2 educators, a chartered accountant, a Shariah scholar; parent from Year 2.")
 t("legal", "Appoint the Shariah and Tarbiyah advisory council", "Founder", "2027-04", "Medium")
 t("legal", "Board charter, committee terms and meeting calendar", "Board", "2027-04", "Medium", claude=True)
@@ -141,7 +141,7 @@ t("tech", "Email and document system for staff (Google Workspace for Education o
 t("tech", "Student ID cards with QR codes for gate attendance", "IT officer", "2028-03", "Medium", "Design ready in brand/stationery.")
 
 # 10 Operations and safety
-t("ops", "Transport contractor: routes, Adabury-branded vans, female attendants, safety checks", "Bursar", "2028-01", "High")
+t("ops", "Transport contractor: routes, Brevo-branded vans, female attendants, safety checks", "Bursar", "2028-01", "High")
 t("ops", "Security plan: guards, visitor policy, separate block entrances", "Bursar", "2028-02", "High", claude=True)
 t("ops", "Health room and nurse in each block; first-aid training", "Principal", "2028-03", "Medium")
 t("ops", "Canteen or lunch policy (healthy food)", "Bursar", "2028-03", "Low")

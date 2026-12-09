@@ -1,5 +1,5 @@
 #!/usr/bin/env python3
-"""Build the official Adabury School logo files (all text outlined to vector paths).
+"""Build the official Brevo School logo files (all text outlined to vector paths).
 
 Usage:  python3 build_logo.py <dir-with-Marcellus.ttf-and-Outfit.ttf>
 Fonts:  Marcellus (wordmark, motto) and Outfit 500 (descriptor), both SIL Open Font License,
@@ -18,7 +18,7 @@ OUT = Path(__file__).resolve().parent
 FONTDIR = Path(sys.argv[1] if len(sys.argv) > 1 else ".")
 
 # ---- Official palette -------------------------------------------------------
-CLARET = "#6E1F2F"       # Adabury Claret (primary)
+CLARET = "#6E1F2F"       # Brevo Claret (primary)
 GOLD = "#C2A15A"         # Old Gold (secondary)
 GOLD_LIGHT = "#C9A962"   # Gold for use on claret
 LINEN = "#F5EEE6"        # Linen (paper / light ground)
@@ -26,7 +26,7 @@ CLARET_DEEP = "#4E1420"  # ribbon fold shadow on light grounds
 GOLD_DEEP = "#A8843E"    # ribbon fold shadow on claret grounds
 
 MOTTO = "ADAB · ILM · IHSAN"
-NAME = "ADABURY"
+NAME = "BREVO"
 DESCRIPTOR = "SCHOOL · FAISALABAD"
 
 
@@ -232,29 +232,29 @@ def write(name, content):
     print("wrote", name)
 
 
-T = "Adabury School"
+T = "Brevo School"
 
 # 1. Crest only
-write("adabury-crest.svg", svg(100, 104, crest(CLARET, GOLD), T + " crest"))
-write("adabury-crest-reverse.svg", svg(100, 104, crest(GOLD_LIGHT, CLARET), T + " crest, reverse"))
+write("brevo-crest.svg", svg(100, 104, crest(CLARET, GOLD), T + " crest"))
+write("brevo-crest-reverse.svg", svg(100, 104, crest(GOLD_LIGHT, CLARET), T + " crest, reverse"))
 
 # 2. Primary stacked logo
 b, h = stacked(CLARET, GOLD, GOLD, CLARET_DEEP, CLARET, CLARET, CLARET)
-write("adabury-logo-primary.svg", svg(W, h, b, T))
+write("brevo-logo-primary.svg", svg(W, h, b, T))
 b, h = stacked(GOLD_LIGHT, CLARET, GOLD_LIGHT, GOLD_DEEP, CLARET, LINEN, GOLD_LIGHT, bg=CLARET)
-write("adabury-logo-primary-on-claret.svg", svg(W, h, b, T))
+write("brevo-logo-primary-on-claret.svg", svg(W, h, b, T))
 
 # 3. Horizontal logo
 b, w, h = horizontal(CLARET, GOLD, CLARET, CLARET)
-write("adabury-logo-horizontal.svg", svg(w, h, b, T))
+write("brevo-logo-horizontal.svg", svg(w, h, b, T))
 b, w, h = horizontal(GOLD_LIGHT, CLARET, LINEN, GOLD_LIGHT)
-write("adabury-logo-horizontal-reverse.svg", svg(w, h, b, T))
+write("brevo-logo-horizontal-reverse.svg", svg(w, h, b, T))
 
 # 4. Single-colour versions (stamps, embroidery in one thread, engraving, fax/photocopy)
-write("adabury-logo-mono-claret.svg", svg(W, 246, mono_stacked(CLARET, "c"), T))
-write("adabury-logo-mono-black.svg", svg(W, 246, mono_stacked("#111111", "k"), T))
-write("adabury-logo-mono-white.svg", svg(W, 246, mono_stacked("#FFFFFF", "w"), T))
+write("brevo-logo-mono-claret.svg", svg(W, 246, mono_stacked(CLARET, "c"), T))
+write("brevo-logo-mono-black.svg", svg(W, 246, mono_stacked("#111111", "k"), T))
+write("brevo-logo-mono-white.svg", svg(W, 246, mono_stacked("#FFFFFF", "w"), T))
 
 # 5. App icon / social avatar (square, claret ground)
 icon = f'<rect width="512" height="512" fill="{CLARET}"/>' + place(crest(GOLD_LIGHT, CLARET), 106, 100, 3.0)
-write("adabury-app-icon.svg", svg(512, 512, icon, T + " app icon"))
+write("brevo-app-icon.svg", svg(512, 512, icon, T + " app icon"))

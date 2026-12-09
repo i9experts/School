@@ -1,5 +1,5 @@
 #!/usr/bin/env python3
-"""Write the Adabury social media templates as HTML pages at exact platform sizes.
+"""Write the Brevo social media templates as HTML pages at exact platform sizes.
 
 Usage: python3 build_social.py <html-out-dir>
 Render them with ../signage/render_artwork.js <html-out-dir> png
@@ -24,10 +24,10 @@ def photo(name):
     return "data:image/jpeg;base64," + base64.b64encode((ROOT / "uniform/photos/web" / name).read_bytes()).decode()
 
 
-CREST = svg("adabury-crest.svg")
-CREST_REV = svg("adabury-crest-reverse.svg")
-H_REV = svg("adabury-logo-horizontal-reverse.svg", "width:100%;height:auto;display:block")
-H = svg("adabury-logo-horizontal.svg", "width:100%;height:auto;display:block")
+CREST = svg("brevo-crest.svg")
+CREST_REV = svg("brevo-crest-reverse.svg")
+H_REV = svg("brevo-logo-horizontal-reverse.svg", "width:100%;height:auto;display:block")
+H = svg("brevo-logo-horizontal.svg", "width:100%;height:auto;display:block")
 
 FONTS = ('<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,600;1,500&'
          'family=Marcellus&family=Outfit:wght@400;500;600&family=Noto+Nastaliq+Urdu:wght@600&family=Amiri:wght@700&display=swap">')
@@ -89,7 +89,7 @@ T["03-post-achievement"] = (1080, 1350, f"""
 <div class="rule" style="position:absolute;left:0;right:0;bottom:330px"></div>
 <div style="position:absolute;left:80px;right:80px;bottom:70px">
   <div class="disp linen" style="font-size:64px;line-height:1.08">[Achievement, e.g. First place, Inter-school Science Olympiad]</div>
-  <div class="caps gold" style="font-size:24px;letter-spacing:.3em;margin-top:24px">ADABURY SCHOOL · FAISALABAD</div>
+  <div class="caps gold" style="font-size:24px;letter-spacing:.3em;margin-top:24px">BREVO SCHOOL · FAISALABAD</div>
 </div>""")
 
 # 4. Square post — Event
@@ -123,7 +123,7 @@ T["05-post-notice"] = (1080, 1080, f"""
   <div class="ur" lang="ur" dir="rtl" style="font-size:44px;line-height:2;color:#6E1F2F">عید الاضحیٰ کی تعطیلات</div>
   <div class="ur" lang="ur" dir="rtl" style="font-size:34px;line-height:2;color:#4A3A3C">تاریخ ____ سے ____ تک</div>
 </div>
-<div style="position:absolute;left:90px;bottom:60px;font-size:26px;color:#6F5F60">adabury.edu.pk · +92 41 [number]</div>""")
+<div style="position:absolute;left:90px;bottom:60px;font-size:26px;color:#6F5F60">brevoschool.com · +92 41 [number]</div>""")
 
 # 6. Story / WhatsApp status 9:16 — Admissions
 T["06-story-admissions"] = (1080, 1920, f"""
@@ -158,7 +158,7 @@ T["08-youtube-thumbnail"] = (1280, 720, f"""
 <div style="position:absolute;inset:0;background:linear-gradient(90deg,#6E1F2F 0%,rgba(110,31,47,.92) 42%,rgba(110,31,47,0) 72%)"></div>
 <div style="position:absolute;left:64px;top:60px;height:110px">{CREST_REV}</div>
 <div style="position:absolute;left:64px;top:220px;width:640px">
-  <div class="disp linen" style="font-size:112px;line-height:.95">[A day at Adabury]</div>
+  <div class="disp linen" style="font-size:112px;line-height:.95">[A day at Brevo]</div>
   <div class="caps gold" style="font-size:28px;letter-spacing:.28em;margin-top:28px">[CAMPUS TOUR · 4 MIN]</div>
 </div>
 <div class="rule" style="position:absolute;left:0;right:0;bottom:0;height:12px"></div>""")

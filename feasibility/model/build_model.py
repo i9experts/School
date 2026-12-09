@@ -1,7 +1,7 @@
 #!/usr/bin/env python3
-"""Build the Adabury School Faisalabad financial model (formula-driven Excel workbook).
+"""Build the Brevo School Faisalabad financial model (formula-driven Excel workbook).
 
-Output: feasibility/Adabury_Faisalabad_Financial_Model.xlsx
+Output: feasibility/Brevo_Faisalabad_Financial_Model.xlsx
 Run scripts/recalc.py (xlsx skill) afterwards to compute cached values.
 
 Structure
@@ -24,7 +24,7 @@ from openpyxl.styles import Alignment, Border, Font, PatternFill, Side
 from openpyxl.utils import get_column_letter
 from openpyxl.worksheet.datavalidation import DataValidation
 
-OUT = Path(__file__).resolve().parents[1] / "Adabury_Faisalabad_Financial_Model.xlsx"
+OUT = Path(__file__).resolve().parents[1] / "Brevo_Faisalabad_Financial_Model.xlsx"
 
 F = "Arial"
 BLUE = Font(name=F, color="0000FF")
@@ -74,7 +74,7 @@ rm = wb.active
 rm.title = "Read Me"
 style_ws(rm, {"A": 3, "B": 110})
 lines = [
-    ("Adabury School, Faisalabad: financial feasibility model", TITLE),
+    ("Brevo School, Faisalabad: financial feasibility model", TITLE),
     ("Prepared November 2026 for the Board. All money in Pakistani rupees (PKR). Academic year runs April to March.", BLACK),
     ("", BLACK),
     ("How to use", BOLD),
@@ -89,7 +89,7 @@ lines = [
     ("Y0 (2027-28) is the pre-opening year: lease, fit-out, hiring and launch marketing. Y1 (2028-29) is the first teaching year, opening April 2028.", BLACK),
     ("", BLACK),
     ("Campus concept", BOLD),
-    ("One leased building on the Canal Road belt with two fully separate blocks (girls' block and boys' block), Grades 3 to O Level, Cambridge curriculum with the Adabury Tarbiyah programme.", BLACK),
+    ("One leased building on the Canal Road belt with two fully separate blocks (girls' block and boys' block), Grades 3 to O Level, Cambridge curriculum with the Brevo Tarbiyah programme.", BLACK),
     ("", BLACK),
     ("Important limits of this model", BOLD),
     ("Market figures (competitor fees, rents, salaries) come from public listings and guides, not quotes. Replace them with real quotes before signing a lease.", BLACK),
@@ -622,7 +622,7 @@ cf.add_chart(lc, f"A{r + 3}")
 # ----------------------------------------------------------------------------- Summary
 sm_ = wb.create_sheet("Summary", 1)
 style_ws(sm_, {"A": 3, "B": 58, "C": 18, "D": 18, "E": 18, "F": 60})
-sm_["B2"] = "Adabury School, Faisalabad: key results"
+sm_["B2"] = "Brevo School, Faisalabad: key results"
 sm_["B2"].font = TITLE
 sm_["B3"] = "All three scenarios, recalculated from the Assumptions, Enrolment and Capex sheets."
 sm_["B3"].font = BLACK

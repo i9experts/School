@@ -14,7 +14,7 @@ const fs = require('fs');
     path: out, format: 'A4', printBackground: true,
     margin: { top: '14mm', bottom: '16mm', left: '12mm', right: '12mm' },
     displayHeaderFooter: true, headerTemplate: '<div></div>',
-    footerTemplate: '<div style="width:100%;font:8px Arial;color:#888;text-align:center">Adabury School, Faisalabad · Feasibility study · Page <span class="pageNumber"></span> of <span class="totalPages"></span></div>',
+    footerTemplate: '<div style="width:100%;font:8px Arial;color:#888;text-align:center">Brevo School, Faisalabad · Feasibility study · Page <span class="pageNumber"></span> of <span class="totalPages"></span></div>',
   });
   await b.close();
   console.log('pdf', out);

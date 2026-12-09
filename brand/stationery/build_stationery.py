@@ -1,5 +1,5 @@
 #!/usr/bin/env python3
-"""Build the Adabury School stationery proposal page (brand/adabury-stationery.html).
+"""Build the Brevo School stationery proposal page (brand/brevo-stationery.html).
 
 Every piece is drawn at its true print proportions in millimetres (scaled with container
 query units), using the official outlined logo SVGs from brand/logo/.
@@ -21,19 +21,19 @@ def svg(name, cls="art", strip_ids_suffix=""):
     return s
 
 
-H = svg("adabury-logo-horizontal.svg")
-H_REV = svg("adabury-logo-horizontal-reverse.svg")
-CREST = svg("adabury-crest.svg")
-CREST_REV = svg("adabury-crest-reverse.svg")
-PRIMARY = svg("adabury-logo-primary.svg")
-PRIMARY_CLARET = svg("adabury-logo-primary-on-claret.svg")
-WATERMARK = svg("adabury-crest.svg", "wm")
+H = svg("brevo-logo-horizontal.svg")
+H_REV = svg("brevo-logo-horizontal-reverse.svg")
+CREST = svg("brevo-crest.svg")
+CREST_REV = svg("brevo-crest-reverse.svg")
+PRIMARY = svg("brevo-logo-primary.svg")
+PRIMARY_CLARET = svg("brevo-logo-primary-on-claret.svg")
+WATERMARK = svg("brevo-crest.svg", "wm")
 
 # Placeholder contact details: to be replaced with the real campus details.
 ADDR = "[Campus address], Faisalabad"
 PHONE = "+92 41 [number]"
-WEB = "adabury.edu.pk"
-MAIL = "info@adabury.edu.pk"
+WEB = "brevoschool.com"
+MAIL = "info@brevoschool.com"
 
 QR = "".join(
     f'<rect x="{x}" y="{y}" width="1" height="1"/>'
@@ -65,7 +65,7 @@ SUBJECTS = [
 subj_rows = "".join(f"<tr><td>{s}</td><td class='n'>{m}</td><td class='n'><b>{g}</b></td></tr>" for s, m, g in SUBJECTS)
 char_rows = "".join(f"<tr><td><b>{v}</b></td><td>{d}</td><td>{r}</td></tr>" for v, d, r in CHARACTER)
 
-html = f'''<title>Adabury School Stationery</title>
+html = f'''<title>Brevo School Stationery</title>
 <meta name="claude:viewport-fit-sides" content="cover">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
@@ -213,9 +213,9 @@ h2{{font-family:var(--display);font-weight:600;font-size:32px;margin:0 0 4px}}
 
 <div class="wrap">
   <header>
-    <span class="eyebrow">Adabury School · Design system · Stationery proposal</span>
-    <h1>Adabury stationery</h1>
-    <p class="lede">Seven core pieces, each shown at its real print proportions with the official logo, colours and fonts. Every piece shares the same claret band and thin gold line, so parents recognise an Adabury document before they read it.</p>
+    <span class="eyebrow">Brevo School · Design system · Stationery proposal</span>
+    <h1>Brevo stationery</h1>
+    <p class="lede">Seven core pieces, each shown at its real print proportions with the official logo, colours and fonts. Every piece shares the same claret band and thin gold line, so parents recognise a Brevo document before they read it.</p>
   </header>
 
   <section class="item" aria-labelledby="s1">
@@ -227,12 +227,12 @@ h2{{font-family:var(--display);font-weight:600;font-size:32px;margin:0 0 4px}}
         <p class="ref"><span>Ref: ADB/ADM/2027/0142</span><span>12 March 2027</span></p>
         <p>Dear [Parent name],</p>
         <p class="subj">Confirmation of admission: Grade 6, Session 2027–28</p>
-        <p>Assalamu alaikum. We are delighted to confirm your child's admission to Adabury School. Our first term begins on 1 April 2027, and an orientation morning for parents will be held on 27 March.</p>
+        <p>Assalamu alaikum. We are delighted to confirm your child's admission to Brevo School. Our first term begins on 1 April 2027, and an orientation morning for parents will be held on 27 March.</p>
         <p>Please find enclosed the fee schedule, the uniform list and the parent handbook. Our admissions office is happy to answer any questions.</p>
-        <p>We look forward to welcoming your family to Adabury.</p>
-        <p class="sig">Warm regards,<br><b>[Name]</b><br>Principal, Adabury School</p>
+        <p>We look forward to welcoming your family to Brevo.</p>
+        <p class="sig">Warm regards,<br><b>[Name]</b><br>Principal, Brevo School</p>
       </div>
-      <div class="foot"><span class="m">ADAB · ILM · IHSAN</span><span class="u" lang="ur" dir="rtl">ادبری اسکول</span><span class="a">{ADDR}<br>{WEB}</span></div>
+      <div class="foot"><span class="m">ADAB · ILM · IHSAN</span><span class="u" lang="ur" dir="rtl">بریوو اسکول</span><span class="a">{ADDR}<br>{WEB}</span></div>
     </div></div>
     <div class="spec">
       <h2 id="s1">1 · Letterhead</h2>
@@ -247,7 +247,7 @@ h2{{font-family:var(--display);font-weight:600;font-size:32px;margin:0 0 4px}}
       <div class="sheet"><div class="paper bc"><div class="back">
         <div class="crest-wrap">{CREST.replace('class="art"','class="art crest"')}</div>
         <div><div class="nm">[Full name]</div><div class="tt">Principal</div></div>
-        <div class="ct">{PHONE}<br>[name]@adabury.edu.pk<br>{ADDR}</div>
+        <div class="ct">{PHONE}<br>[name]@brevoschool.com<br>{ADDR}</div>
         <div class="bar"></div>
       </div></div></div>
     </div>
@@ -274,13 +274,13 @@ h2{{font-family:var(--display);font-weight:600;font-size:32px;margin:0 0 4px}}
         <h4>EMERGENCY CONTACT</h4>
         <div>[Parent name]<br>[Mobile number]</div>
         {QR_SVG}
-        <div class="ret">If found, please return to<br>Adabury School, {ADDR}<br>{PHONE}</div>
+        <div class="ret">If found, please return to<br>Brevo School, {ADDR}<br>{PHONE}</div>
       </div></div></div>
     </div>
     <div class="spec">
       <h2 id="s3">3 · Student ID card</h2>
       <p>Portrait card with photo, GR number, blood group and house. The QR code on the back links to the student's record for gate attendance and van pick-up.</p>
-      <dl><dt>Size</dt><dd>CR80 (54 × 85.6 mm), PVC</dd><dt>Print</dt><dd>Full colour both sides, printed in-house on a card printer</dd><dt>Lanyard</dt><dd>Claret with gold "ADABURY" text</dd></dl>
+      <dl><dt>Size</dt><dd>CR80 (54 × 85.6 mm), PVC</dd><dt>Print</dt><dd>Full colour both sides, printed in-house on a card printer</dd><dt>Lanyard</dt><dd>Claret with gold "BREVO" text</dd></dl>
       <p>Staff cards use the same design, with a gold band instead of claret.</p>
     </div>
   </section>
@@ -292,7 +292,7 @@ h2{{font-family:var(--display);font-weight:600;font-size:32px;margin:0 0 4px}}
         <div class="stu"><div><span>Student</span>[Student name]</div><div><span>Grade</span>6 B</div><div><span>GR No.</span>ADB-27-0142</div><div><span>Attendance</span>96%</div></div>
         <div class="cols">
           <div><h5>ACADEMIC ACHIEVEMENT</h5><table><thead><tr><th>Subject</th><th class="n">%</th><th class="n">Grade</th></tr></thead><tbody>{subj_rows}</tbody></table></div>
-          <div><h5>THE ADABURY CHARACTER RECORD</h5><table><thead><tr><th>Value</th><th>Meaning</th><th>Rating</th></tr></thead><tbody>{char_rows}</tbody></table></div>
+          <div><h5>THE BREVO CHARACTER RECORD</h5><table><thead><tr><th>Value</th><th>Meaning</th><th>Rating</th></tr></thead><tbody>{char_rows}</tbody></table></div>
         </div>
         <div><h5>QURAN AND ISLAMIC LEARNING</h5><div class="quran"><div><span>Nazra / Tajweed</span>Para 12 · Very good</div><div><span>Memorisation</span>Surah Al-Mulk complete</div><div><span>Daily duas and Seerah</span>Excellent</div></div></div>
         <div class="cols">
@@ -306,7 +306,7 @@ h2{{font-family:var(--display);font-weight:600;font-size:32px;margin:0 0 4px}}
     </div></div>
     <div class="spec">
       <h2 id="s4">4 · Report card</h2>
-      <p>The report card is where the brand promise becomes visible to parents. Academic grades sit <b>side by side</b> with the <b>Adabury Character Record</b>, six values rated every term, followed by Quran and Islamic learning.</p>
+      <p>The report card is where the brand promise becomes visible to parents. Academic grades sit <b>side by side</b> with the <b>Brevo Character Record</b>, six values rated every term, followed by Quran and Islamic learning.</p>
       <dl><dt>Size</dt><dd>A4, printed or PDF from the school system</dd><dt>Grades</dt><dd>Cambridge-style A* to E</dd><dt>Values</dt><dd>Adab, Amanah, Ihsan, Sabr, Shukr, Khidmah</dd></dl>
       <p>The six values are a proposal for the academic model step, where we will finalise them.</p>
     </div>
@@ -321,7 +321,7 @@ h2{{font-family:var(--display);font-weight:600;font-size:32px;margin:0 0 4px}}
       <div class="corner" style="right:calc(var(--mm)*8.5);bottom:calc(var(--mm)*8.5);transform:translate(50%,50%) rotate(45deg)"></div>
       <div class="in">
         {CREST}
-        <div class="sch">ADABURY SCHOOL</div>
+        <div class="sch">BREVO SCHOOL</div>
         <div class="ttl">Certificate of Excellence</div>
         <div class="pres">This certificate is proudly presented to</div>
         <div class="nm">[Student name]</div>
@@ -355,7 +355,7 @@ h2{{font-family:var(--display);font-weight:600;font-size:32px;margin:0 0 4px}}
       <div class="top" style="top:calc(var(--mm)*12)">{H}<div class="contact">{PHONE}<br>{WEB}</div></div>
       <div class="rule" style="top:calc(var(--mm)*38)"></div>
       <div class="body" style="top:calc(var(--mm)*48)"><p style="font-family:var(--display);font-size:calc(var(--mm)*6);font-style:italic;color:var(--claret);margin:0">With compliments</p></div>
-      <div class="foot" style="height:calc(var(--mm)*12)"><span class="m">ADAB · ILM · IHSAN</span><span class="u" lang="ur" dir="rtl" style="font-size:calc(var(--mm)*3.6)">ادبری اسکول</span><span class="a">{WEB}</span></div>
+      <div class="foot" style="height:calc(var(--mm)*12)"><span class="m">ADAB · ILM · IHSAN</span><span class="u" lang="ur" dir="rtl" style="font-size:calc(var(--mm)*3.6)">بریوو اسکول</span><span class="a">{WEB}</span></div>
     </div></div>
     <div class="spec">
       <h2 id="s7">7 · Compliment slip</h2>
@@ -364,7 +364,7 @@ h2{{font-family:var(--display);font-weight:600;font-size:32px;margin:0 0 4px}}
     </div>
   </section>
 
-  <p class="note">Names, addresses, phone numbers, the GR number and the report card figures are placeholders. The domain adabury.edu.pk is a proposal: a .edu.pk address needs PKNIC approval for a registered school, so we should also secure adabury.pk and a .com as backups.</p>
+  <p class="note">Names, addresses, phone numbers, the GR number and the report card figures are placeholders. The web address brevoschool.com is registered; reserve brevoschool.pk as well so no one else can use it.</p>
 
   <section class="decide" aria-labelledby="ap">
     <h2 id="ap">Your approval</h2>
@@ -377,5 +377,5 @@ h2{{font-family:var(--display);font-weight:600;font-size:32px;margin:0 0 4px}}
   </section>
 </div>
 '''
-(ROOT / "adabury-stationery.html").write_text(html)
+(ROOT / "brevo-stationery.html").write_text(html)
 print("wrote", len(html))

@@ -1,5 +1,5 @@
 #!/usr/bin/env python3
-"""Build the Adabury School Faisalabad feasibility report (HTML; PDF rendered separately).
+"""Build the Brevo School Faisalabad feasibility report (HTML; PDF rendered separately).
 
 Reads results exported from the Excel model (model.json) so every figure matches the model.
 Usage: python3 build_report.py <model.json>
@@ -30,8 +30,8 @@ def kp(label, i):
     return K[label][i]
 
 
-crest = re.sub(r'width="\d+" height="\d+"', 'class="crest"', (BRAND / "logo/adabury-crest-reverse.svg").read_text(), count=1)
-hlogo = re.sub(r'width="\d+" height="\d+"', 'class="hlogo"', (BRAND / "logo/adabury-logo-horizontal-reverse.svg").read_text(), count=1)
+crest = re.sub(r'width="\d+" height="\d+"', 'class="crest"', (BRAND / "logo/brevo-crest-reverse.svg").read_text(), count=1)
+hlogo = re.sub(r'width="\d+" height="\d+"', 'class="hlogo"', (BRAND / "logo/brevo-logo-horizontal-reverse.svg").read_text(), count=1)
 
 years = ["Y0", "Y1", "Y2", "Y3", "Y4", "Y5", "Y6", "Y7", "Y8", "Y9", "Y10"]
 yl = ["2027-28", "2028-29", "2029-30", "2030-31", "2031-32", "2032-33", "2033-34", "2034-35", "2035-36", "2036-37", "2037-38"]
@@ -134,7 +134,7 @@ low_i = min(range(11), key=lambda i: cash[i])
 ann = f'<text x="{x0 + low_i * bw + bw / 2 + 10:.1f}" y="{yc(cash[low_i]) + 18:.1f}" class="ann">Lowest point: PKR {cash[low_i]:,.0f} million</text>'
 chart2 = f'<svg viewBox="0 0 {CW} {CH}" class="chart" role="img" aria-label="Base case cash balance by year with PKR 10 crore invested">{grid2}<polyline points="{pts}" fill="none" stroke="var(--claret)" stroke-width="2.5"/>{dots}{labels2}{ann}</svg>'
 
-html = f'''<title>Adabury Feasibility Study</title>
+html = f'''<title>Brevo Feasibility Study</title>
 <meta name="claude:viewport-fit-sides" content="cover">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
@@ -219,7 +219,7 @@ td.neg{{color:var(--neg)}}
 <header class="cover"><div class="in">
   {hlogo}
   <div class="meta"><span>Feasibility study</span><span>Faisalabad campus</span><span>November 2026</span></div>
-  <h1>Adabury School, Faisalabad: feasibility study</h1>
+  <h1>Brevo School, Faisalabad: feasibility study</h1>
   <p>A Cambridge school, Grade 3 to O Level, with separate girls' and boys' blocks on the Canal Road belt, opening April 2028. Prepared for the founder and the future Board of Governors.</p>
 </div></header>
 
@@ -236,7 +236,7 @@ td.neg{{color:var(--neg)}}
 <section id="s1"><span class="num">01</span><h2>Summary and verdict</h2>
   <div class="verdict">
     <p><b>The school works as a business once it is established, but it needs about twice the planned start-up money.</b></p>
-    <p>In the base case Adabury reaches {int(B['Total students'][5]):,} students by Year 5, makes its first net profit in {first.lower()}, and earns about PKR {ni5:,.0f} million a year by Year 5 (about PKR {ni10:,.0f} million by Year 10). The cash invested is paid back in {pay.lower()}.</p>
+    <p>In the base case Brevo reaches {int(B['Total students'][5]):,} students by Year 5, makes its first net profit in {first.lower()}, and earns about PKR {ni5:,.0f} million a year by Year 5 (about PKR {ni10:,.0f} million by Year 10). The cash invested is paid back in {pay.lower()}.</p>
     <p>However, losses in the first two years, together with the fit-out, mean the school is up to <b>PKR {peak_base / 10:,.1f} crore</b> down before it turns the corner. With PKR 10 crore invested, about <b>PKR {gap_base / 10:,.1f} crore more</b> is needed. Section 11 shows how to close most of that gap.</p>
     <p><b>Recommendation:</b> go ahead to the site search and registration stage, but sign a lease only once the funding plan in Section 11 is agreed. The worst case (20% fewer students and 5% lower fees) does not make a profit within 10 years, so a strong first intake is essential.</p>
   </div>
@@ -246,7 +246,7 @@ td.neg{{color:var(--neg)}}
     <div class="kpi"><b>{first}</b><span>First year with a net profit</span></div>
     <div class="kpi warn"><b>PKR {peak_base / 10:,.1f} cr</b><span>Peak funding need (budget: PKR 8–12 crore)</span></div>
   </div>
-  <p class="note">All money in Pakistani rupees, in prices of the year shown. 1 crore = 10 million. Figures come from the Excel model (Adabury_Faisalabad_Financial_Model.xlsx), base case unless stated.</p>
+  <p class="note">All money in Pakistani rupees, in prices of the year shown. 1 crore = 10 million. Figures come from the Excel model (Brevo_Faisalabad_Financial_Model.xlsx), base case unless stated.</p>
 </section>
 
 <section id="s2"><span class="num">02</span><h2>The opportunity</h2>
@@ -256,7 +256,7 @@ td.neg{{color:var(--neg)}}
     <li><b>Premium chains</b> (Beaconhouse, LGS, Roots and others): strong academics and facilities, but values and Islamic learning are not the core promise.</li>
     <li><b>Islamic schools</b>: strong on Quran and values, but rarely seen as offering Cambridge-level academics or a modern, premium experience.</li>
   </ul>
-  <p>Adabury sits between them: <b>Cambridge academics, with character first</b> ("Adab is the first grace"). It is priced below the premium chains and looks and feels like a leading school, with a crest rooted in Faisalabad's Clock Tower.</p>
+  <p>Brevo sits between them: <b>Cambridge academics, with character first</b> ("Adab is the first grace"). It is priced below the premium chains and looks and feels like a leading school, with a crest rooted in Faisalabad's Clock Tower.</p>
   <h3>Target families</h3>
   <ul>
     <li>Business, textile and professional families on and around the Canal Road belt.</li>
@@ -272,9 +272,9 @@ td.neg{{color:var(--neg)}}
     <tr><td>Beaconhouse</td><td>About PKR 30,000–40,000 (primary and secondary); O Level reported at PKR 35,000–40,000</td><td>National premium chain</td></tr>
     <tr><td>Lahore Grammar School (LGS)</td><td>Reported between PKR 17,000 and 45,000 depending on the source</td><td>Premium, strong academics</td></tr>
     <tr><td>Roots (IVY and other Roots schools)</td><td>About PKR 35,000–45,000 (primary and secondary)</td><td>Premium chain</td></tr>
-    <tr><td><b>Adabury (proposed, April 2028)</b></td><td><b>PKR 19,500 (Grades 3–5) · 23,000 (6–8) · 27,500 (O Level)</b></td><td><b>Premium look, character first, priced below the chains</b></td></tr>
+    <tr><td><b>Brevo (proposed, April 2028)</b></td><td><b>PKR 19,500 (Grades 3–5) · 23,000 (6–8) · 27,500 (O Level)</b></td><td><b>Premium look, character first, priced below the chains</b></td></tr>
   </table></div>
-  <p>The Adabury fees are within the founder's PKR 15,000–25,000 band in today's money; they equal about PKR 16,700–23,600 in 2026 prices. In 2028 they sit roughly 25–40% below the premium chains, which gives a clear value story: <i>"Cambridge quality and real character education, for less."</i></p>
+  <p>The Brevo fees are within the founder's PKR 15,000–25,000 band in today's money; they equal about PKR 16,700–23,600 in 2026 prices. In 2028 they sit roughly 25–40% below the premium chains, which gives a clear value story: <i>"Cambridge quality and real character education, for less."</i></p>
   <p>Fees then rise 7% a year. Punjab rules have been reported to allow 5% a year normally, and up to 8% with approval for fees above PKR 4,000 a month. The current rule must be confirmed before launch, because it limits how fast fees can keep pace with salaries.</p>
   <p class="src">Sources: <a href="https://theeducationtrailblazer.com/best-schools-in-faisalabad/">The Education Trailblazer, Best Schools in Faisalabad</a>; <a href="https://blog.foriedu.com/top-10-schools-in-pakistan/">Foriedu, Top 10 Schools in Pakistan</a>; <a href="https://mixthometutors.com/best-schools-in-faisalabad/">Mixtho Me Tutors</a>; <a href="https://www.dawn.com/news/1307682">Dawn, Punjab fee ordinance</a>; <a href="https://arynews.tv/punjab-govt-bars-private-schools-from-raising-tuition-fee">ARY News</a>.</p>
 </section>
@@ -301,7 +301,7 @@ td.neg{{color:var(--neg)}}
     <tr><td>Middle</td><td>6–8</td><td>Cambridge Lower Secondary, with Cambridge Checkpoint tests in Grade 8</td></tr>
     <tr><td>O Level</td><td>9–11</td><td>Cambridge O Level: about 8 subjects, including the compulsory Islamiyat, Pakistan Studies and Urdu</td></tr>
   </table></div>
-  <h3>The Adabury Tarbiyah programme (the difference parents pay for)</h3>
+  <h3>The Brevo Tarbiyah programme (the difference parents pay for)</h3>
   <ul>
     <li><b>Quran every day</b>: Nazra and Tajweed, with selected surahs memorised, plus an optional Hifz track in the afternoon.</li>
     <li><b>Arabic</b> from Grade 3, focused on understanding the Quran and daily duas.</li>
@@ -317,7 +317,7 @@ td.neg{{color:var(--neg)}}
 </section>
 
 <section id="s6"><span class="num">06</span><h2>Governance</h2>
-  <p><b>Legal form:</b> a separate private limited company registered with SECP, which owns the Adabury brand. It should be fully separate from The Deenway School, as decided. The Adabury name and crest should be registered as trademarks with IPO Pakistan before launch. A tax adviser should confirm whether a company, an association of persons or a Section 42 non-profit structure works best.</p>
+  <p><b>Legal form:</b> a separate private limited company registered with SECP, which owns the Brevo brand. It should be fully separate from The Deenway School, as decided. The Brevo name and crest should be registered as trademarks with IPO Pakistan before launch. A tax adviser should confirm whether a company, an association of persons or a Section 42 non-profit structure works best.</p>
   <h3>Board of Governors (5–7 members)</h3>
   <ul>
     <li><b>Chair:</b> the founder.</li>
@@ -364,7 +364,7 @@ td.neg{{color:var(--neg)}}
 </section>
 
 <section id="s8"><span class="num">08</span><h2>Investment</h2>
-  <p>Total fit-out and equipment is <b>PKR {m(capex_total)} million</b> (PKR {cr(capex_total)} crore), including a 10% contingency. 70% is spent before opening and the rest in Years 1–2 as the higher grades open. Transport is outsourced to a contractor using Adabury-branded vans and paid for by parents, which avoids about PKR 5 crore of van purchases.</p>
+  <p>Total fit-out and equipment is <b>PKR {m(capex_total)} million</b> (PKR {cr(capex_total)} crore), including a 10% contingency. 70% is spent before opening and the rest in Years 1–2 as the higher grades open. Transport is outsourced to a contractor using Brevo-branded vans and paid for by parents, which avoids about PKR 5 crore of van purchases.</p>
   <div class="tw"><table>
     <tr><th>Item</th><th class="n">PKR million</th></tr>
     {capex_rows}
@@ -437,7 +437,7 @@ td.neg{{color:var(--neg)}}
     <div><b>Jul – Oct 2027</b>Fit-out and signage. Recruit the Principal and both block heads. Launch the website. Admissions open in September with open days and billboards.</div>
     <div><b>Nov 2027 – Jan 2028</b>Core team in place. Recruit teachers. Build the Tarbiyah curriculum and policies. Hold entry assessments and the first admissions round.</div>
     <div><b>Feb – Mar 2028</b>Teacher training and induction. Uniform and books supply. Parent orientation. Final inspections.</div>
-    <div><b>April 2028</b>Adabury School opens: Grades 3–9 in both blocks.</div>
+    <div><b>April 2028</b>Brevo School opens: Grades 3–9 in both blocks.</div>
   </div>
 </section>
 
@@ -453,5 +453,5 @@ td.neg{{color:var(--neg)}}
 </section>
 </main></div>
 '''
-(ROOT / "adabury-feasibility-report.html").write_text(html)
+(ROOT / "brevo-feasibility-report.html").write_text(html)
 print("wrote", len(html))

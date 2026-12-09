@@ -1,5 +1,5 @@
 #!/usr/bin/env python3
-"""Build the Adabury signage proposal page (brand/adabury-signage.html)."""
+"""Build the Brevo signage proposal page (brand/brevo-signage.html)."""
 import re
 from pathlib import Path
 
@@ -11,8 +11,8 @@ def svg(name, style=""):
     return re.sub(r'width="\d+" height="\d+"', f'style="{style}"', s, count=1)
 
 
-CREST = svg("adabury-crest.svg", "height:100%;width:auto;display:block")
-CREST_REV = svg("adabury-crest-reverse.svg", "height:100%;width:auto;display:block")
+CREST = svg("brevo-crest.svg", "height:100%;width:auto;display:block")
+CREST_REV = svg("brevo-crest-reverse.svg", "height:100%;width:auto;display:block")
 
 MOCKS = [
     ("01-main-gate", "Main gate", "Illuminated claret panel above the gate, with the crest, English and Urdu names.",
@@ -62,7 +62,7 @@ def mock_block(m):
 
 blocks = "".join(mock_block(m) for m in MOCKS)
 
-html = f'''<title>Adabury School Signage</title>
+html = f'''<title>Brevo School Signage</title>
 <meta name="claude:viewport-fit-sides" content="cover">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
@@ -128,8 +128,8 @@ dialog .x{{position:absolute;top:8px;right:8px;background:rgba(0,0,0,.55);color:
 
 <div class="wrap">
   <header>
-    <span class="eyebrow">Adabury School · Design system · Signage proposal</span>
-    <h1>Adabury signage</h1>
+    <span class="eyebrow">Brevo School · Design system · Signage proposal</span>
+    <h1>Brevo signage</h1>
     <p class="lede">From the road to the classroom door, every sign uses the same claret, gold and crest, with English and Urdu side by side. Each photo below shows the exact print artwork placed in a realistic setting.</p>
   </header>
 {blocks}
@@ -188,5 +188,5 @@ dialog .x{{position:absolute;top:8px;right:8px;background:rgba(0,0,0,.55);color:
 }})();
 </script>
 '''
-(ROOT / "adabury-signage.html").write_text(html)
+(ROOT / "brevo-signage.html").write_text(html)
 print("wrote", len(html))

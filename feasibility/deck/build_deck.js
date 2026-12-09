@@ -1,4 +1,4 @@
-// Build the Adabury School Faisalabad investor and Board deck (PowerPoint).
+// Build the Brevo School Faisalabad investor and Board deck (PowerPoint).
 // Usage: node build_deck.js <model_results.json> <out.pptx>
 const pptxgen = require("pptxgenjs");
 const fs = require("fs");
@@ -12,7 +12,7 @@ const ROOT = path.resolve(__dirname, "..", "..");
 const img = (p) => "image/" + (p.endsWith(".png") ? "png" : "jpeg") + ";base64," + fs.readFileSync(path.join(ROOT, p)).toString("base64");
 
 const THEME = {
-  name: "Adabury",
+  name: "Brevo",
   headFontFace: "Cambria",
   bodyFontFace: "Calibri",
   colors: {
@@ -25,9 +25,9 @@ const HEX = THEME.colors;
 
 const pres = new pptxgen();
 pres.layout = "LAYOUT_16x9"; // 10 x 5.625 in
-pres.title = "Adabury School, Faisalabad: feasibility";
-pres.author = "Adabury School";
-pres.company = "Adabury School";
+pres.title = "Brevo School, Faisalabad: feasibility";
+pres.author = "Brevo School";
+pres.company = "Brevo School";
 pres.theme = { headFontFace: THEME.headFontFace, bodyFontFace: THEME.bodyFontFace };
 const C = pres.SchemeColor;
 
@@ -35,9 +35,9 @@ const M = (v) => Number(v) / 1e6;
 const cr = (v) => (Number(v) / 1e7).toFixed(1);
 const f1 = (v) => (v < 0 ? `(${Math.abs(v).toFixed(1)})` : v.toFixed(1));
 const YRS = ["Y1", "Y2", "Y3", "Y4", "Y5", "Y6", "Y7", "Y8", "Y9", "Y10"];
-const crestRev = img("brand/logo/png/adabury-crest-reverse.png");
-const crest = img("brand/logo/png/adabury-crest.png");
-const hRev = img("brand/logo/png/adabury-logo-horizontal-reverse.png");
+const crestRev = img("brand/logo/png/brevo-crest-reverse.png");
+const crest = img("brand/logo/png/brevo-crest.png");
+const hRev = img("brand/logo/png/brevo-logo-horizontal-reverse.png");
 
 // ------------------------------------------------------------------ layouts
 pres.defineSlideMaster({
@@ -63,7 +63,7 @@ pres.defineSlideMaster({
   margin: [0.5, 0.5, 0.6, 0.5],
   objects: [
     { placeholder: { options: { name: "title", type: "title", x: 0.5, y: 0.25, w: 8.5, h: 0.8, fontSize: 22, bold: true, color: C.text2, align: "left", valign: "middle", margin: 0 }, text: "" } },
-    { text: { text: "Adabury School · Faisalabad feasibility · November 2026", options: { x: 0.5, y: 5.22, w: 6, h: 0.25, fontSize: 10, color: C.accent3, margin: 0 } } },
+    { text: { text: "Brevo School · Faisalabad feasibility · November 2026", options: { x: 0.5, y: 5.22, w: 6, h: 0.25, fontSize: 10, color: C.accent3, margin: 0 } } },
     { image: { x: 9.18, y: 0.3, w: 0.38, h: 0.395, data: crest } },
   ],
   slideNumber: { x: 9.1, y: 5.2, w: 0.4, h: 0.25, fontSize: 10, color: C.accent3, align: "right" },
@@ -103,11 +103,11 @@ const startup = Number(K["Start-up investment needed (capex + deposit + Y0 costs
 // ================================================================== 1 Title
 section = "Overview"; sec(section);
 let s = slide("Title dark");
-s.addImage({ data: hRev, x: 0.6, y: 0.6, w: 3.2, h: 0.98, objectName: "Adabury logo" });
-s.addText("Adabury School, Faisalabad", { placeholder: "title" });
+s.addImage({ data: hRev, x: 0.6, y: 0.6, w: 3.2, h: 0.98, objectName: "Brevo logo" });
+s.addText("Brevo School, Faisalabad", { placeholder: "title" });
 s.addText("Feasibility study for the founder and Board of Governors · November 2026", { placeholder: "body" });
 s.addImage({ data: crestRev, x: 7.2, y: 1.2, w: 2.2, h: 2.29, objectName: "Crest" });
-s.addNotes("Introduce Adabury: a new, fully separate brand for families who want a world-class Cambridge school with character first. This deck summarises the feasibility study for the Faisalabad campus opening April 2028.");
+s.addNotes("Introduce Brevo: a new, fully separate brand for families who want a world-class Cambridge school with character first. This deck summarises the feasibility study for the Faisalabad campus opening April 2028.");
 
 // ================================================================== 2 Verdict
 s = slide("Content");
@@ -127,10 +127,10 @@ s.addNotes("The headline: the business works at maturity, but the funding need i
 s = slide("Content");
 title(s, "Parents want character and Cambridge quality in one school");
 card(s, 0.5, 1.2, 2.85, 2.6, "Premium chains", "Beaconhouse, LGS, Roots and others. Strong academics and facilities, but values and Islamic learning are not the core promise. Reported at PKR 30,000–45,000 a month.");
-card(s, 3.575, 1.2, 2.85, 2.6, "Adabury", "Cambridge academics with character first: daily Quran, Arabic, six rated values, separate girls' and boys' blocks. PKR 19,500–27,500 a month in 2028.", { fill: C.text2, headColor: C.accent2, bodyColor: C.background1 });
+card(s, 3.575, 1.2, 2.85, 2.6, "Brevo", "Cambridge academics with character first: daily Quran, Arabic, six rated values, separate girls' and boys' blocks. PKR 19,500–27,500 a month in 2028.", { fill: C.text2, headColor: C.accent2, bodyColor: C.background1 });
 card(s, 6.65, 1.2, 2.85, 2.6, "Islamic schools", "Strong on Quran and values, but rarely seen as offering Cambridge-level academics or a modern, premium experience.");
 txt(s, "Target families: business, textile and professional households on the Canal Road belt, moving their child after Grade 2 for stronger values and stronger academics.", { x: 0.5, y: 4.1, w: 9, h: 0.8, fontSize: 15, italic: true, color: C.text2 });
-s.addNotes("Over 13 years at Deenway the founder saw many parents who want character but not a strictly traditional look. Adabury fills the gap between premium chains and Islamic schools. Competitor fees come from third-party guides and need checking.");
+s.addNotes("Over 13 years at Deenway the founder saw many parents who want character but not a strictly traditional look. Brevo fills the gap between premium chains and Islamic schools. Competitor fees come from third-party guides and need checking.");
 
 // ================================================================== 4 Brand
 section = "The school"; sec(section);
@@ -145,7 +145,7 @@ txt(s, [
   { text: "Blazers, vans and gates in one colour the city learns to recognise.", options: { breakLine: true } },
   { text: " ", options: { fontSize: 8, breakLine: true } },
   { text: "Bilingual", options: { bold: true, color: C.text2, breakLine: true } },
-  { text: "ادبری اسکول · \"Adab is the first grace\"", options: {} },
+  { text: "بریوو اسکول · \"Adab is the first grace\"", options: {} },
 ], { x: 0.5, y: 1.2, w: 3.8, h: 3.5, fontSize: 14 });
 txt(s, "Photo: AI visualisation of the approved uniform; to be replaced by a real shoot.", { x: 4.6, y: 4.0, w: 4.9, h: 0.3, fontSize: 10, color: C.accent3 });
 s.addNotes("The full brand is complete: logo, uniform (no tie, compulsory hijab for girls), stationery, signage and social templates. See the brand pages.");
@@ -157,7 +157,7 @@ const stages = [["Junior · Grades 3–5", "Cambridge Primary: English, Maths, S
   ["Middle · Grades 6–8", "Cambridge Lower Secondary with Checkpoint tests in Grade 8"],
   ["O Level · Grades 9–11", "About 8 Cambridge O Levels including Islamiyat, Pakistan Studies and Urdu"]];
 stages.forEach(([h, b], i) => card(s, 0.5, 1.15 + i * 1.18, 4.3, 1.05, h, b));
-card(s, 5.1, 1.15, 4.4, 3.4, "The Adabury Tarbiyah programme", "", { fill: C.text2, headColor: C.accent2 });
+card(s, 5.1, 1.15, 4.4, 3.4, "The Brevo Tarbiyah programme", "", { fill: C.text2, headColor: C.accent2 });
 txt(s, [
   { text: "Daily Quran: Nazra, Tajweed, optional Hifz track", options: { bullet: true, breakLine: true } },
   { text: "Arabic from Grade 3", options: { bullet: true, breakLine: true } },
@@ -165,7 +165,7 @@ txt(s, [
   { text: "Zuhr in congregation in each block", options: { bullet: true, breakLine: true } },
   { text: "Weekly mentor groups, service and leadership", options: { bullet: true } },
 ], { x: 5.3, y: 1.7, w: 4.0, h: 2.75, fontSize: 14, color: C.background1, paraSpaceAfter: 6 });
-s.addNotes("The report card puts academic grades beside the Adabury Character Record, which makes the brand promise visible to parents every term.");
+s.addNotes("The report card puts academic grades beside the Brevo Character Record, which makes the brand promise visible to parents every term.");
 
 // ================================================================== 6 Campus
 s = slide("Content");
@@ -304,7 +304,7 @@ const tl = [["Dec 26 – Feb 27", "Approve study and funding; register company a
   ["Jul – Oct 27", "Fit-out; hire Principal and block heads; admissions open"],
   ["Nov 27 – Jan 28", "Core team in post; hire teachers; first admissions round"],
   ["Feb – Mar 28", "Training, uniforms, parent orientation, inspections"],
-  ["Apr 2028", "Adabury opens: Grades 3–9, both blocks"]];
+  ["Apr 2028", "Brevo opens: Grades 3–9, both blocks"]];
 s.addShape(pres.shapes.LINE, { x: 0.8, y: 2.65, w: 8.4, h: 0, line: { color: HEX.accent2, width: 2 } });
 tl.forEach(([d, t], i) => {
   const x = 0.5 + i * 1.5;
