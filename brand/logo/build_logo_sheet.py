@@ -8,7 +8,7 @@ html = f'''<title>Brevo Official Logo</title>
 <meta name="claude:viewport-fit-sides" content="cover">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:wght@500;600&family=Marcellus&family=Outfit:wght@300;400;500;600&family=Noto+Nastaliq+Urdu:wght@500;600&display=swap">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:wght@500;600&family=Cinzel:wght@900&family=Marcellus&family=Outfit:wght@300;400;500;600&family=Noto+Nastaliq+Urdu:wght@500;600&display=swap">
 <style>
 /* Layout: a one-page logo standard — the official mark, then versions, rules, colour, type, local lockup, misuse, files. */
 :root{{
@@ -66,11 +66,15 @@ section > p.lede{{margin-bottom:22px}}
 .ty{{border:1px solid var(--line);border-radius:6px;padding:22px;background:var(--surface);display:grid;gap:6px;min-width:0}}
 .ty .s{{font-size:34px;line-height:1.2}}
 .ty small{{color:var(--muted);font-size:13px}}
+.ty .wmk .art{{height:34px;width:auto}}
+.gate .en{{display:flex;align-items:flex-end;justify-content:center;gap:.4em}}
+.gate .en .art{{height:.84em;width:auto;flex:none}}
+.gate .en b{{font-family:Cinzel,serif;font-weight:900;line-height:.84;letter-spacing:.08em}}
 .local{{display:grid;grid-template-columns:1.5fr 1fr;gap:16px}}
 .gate{{background:#6E1F2F;border-radius:6px;padding:30px 26px;display:flex;align-items:center;justify-content:center;gap:22px;flex-wrap:wrap}}
 .gate .art{{width:96px;flex:none}}
 .gate .t{{display:grid;gap:2px;text-align:center}}
-.gate .en{{font-family:var(--caps);color:#F5EEE6;font-size:clamp(22px,3.4vw,30px);letter-spacing:.2em}}
+.gate .en{{color:#F5EEE6;font-size:clamp(24px,3.6vw,34px)}}
 .gate .ur{{font-family:var(--urdu);color:#D7BB7A;font-size:clamp(24px,3.6vw,32px);line-height:2}}
 .gate .ct{{font-family:var(--sans);color:#D7BB7A;font-size:11px;letter-spacing:.32em}}
 .verse{{background:#F5EEE6;border-radius:6px;padding:26px;display:grid;gap:4px;text-align:center;align-content:center}}
@@ -167,7 +171,7 @@ td code{{font-family:ui-monospace,Menlo,monospace;font-size:12.5px}}
     <h2 id="t">Official fonts</h2>
     <p class="lede">All four are free Google Fonts that may be used commercially, so every designer and printer can install them at no cost.</p>
     <div class="type">
-      <div class="ty"><div class="s" style="font-family:var(--caps);letter-spacing:.14em">BREVO</div><b>Marcellus</b><small>Wordmark, motto, signage and headings in capitals.</small></div>
+      <div class="ty"><div class="s wmk">{sv("brevo-wordmark.svg")}</div><b>Cinzel Black with the Signature Star-O</b><small>The BREVO wordmark only. Always use the supplied artwork; never type it. The O is a drawn ring holding the crest's eight-point star. Where letters are under 1.5 cm tall (socks, caps, pens), use the plain-O file. Motto, captions and signage headings in capitals stay in Marcellus.</small></div>
       <div class="ty"><div class="s" style="font-family:var(--display);font-weight:600">Character comes first</div><b>Cormorant Garamond</b><small>Headlines in brochures, certificates and invitations.</small></div>
       <div class="ty"><div class="s" style="font-family:var(--sans);font-size:26px">Admissions open for Grade 3 to O Level</div><b>Outfit</b><small>Body text, forms, website, social posts and the "School · Faisalabad" line.</small></div>
       <div class="ty"><div class="s" lang="ur" dir="rtl" style="font-family:var(--urdu);font-size:28px;line-height:2">بریوو اسکول</div><b>Noto Nastaliq Urdu</b><small>All Urdu text: signage, circulars to parents, the tagline.</small></div>
@@ -178,7 +182,7 @@ td code{{font-family:ui-monospace,Menlo,monospace;font-size:12.5px}}
     <h2 id="u">Bilingual lockup for Faisalabad</h2>
     <p class="lede">For the main gate, vans and city hoardings, show the Urdu name beside the English one so that parents and grandparents recognise the school at a glance.</p>
     <div class="local">
-      <div class="gate">{sv("brevo-crest-reverse.svg")}<div class="t"><span class="en">BREVO SCHOOL</span><span class="ur" lang="ur" dir="rtl">بریوو اسکول</span><span class="ct">FAISALABAD</span></div></div>
+      <div class="gate">{sv("brevo-crest-reverse.svg")}<div class="t"><span class="en">{sv("brevo-wordmark.svg").replace("#6E1F2F","#F5EEE6").replace("#C2A15A","#C9A962")}<b>SCHOOL</b></span><span class="ur" lang="ur" dir="rtl">بریوو اسکول</span><span class="ct">FAISALABAD</span></div></div>
       <div class="verse"><span class="ur" lang="ur" dir="rtl">ادب پہلا قرینہ ہے</span><span class="tr">"Adab is the first grace."</span></div>
     </div>
   </section>
@@ -206,6 +210,8 @@ td code{{font-family:ui-monospace,Menlo,monospace;font-size:12.5px}}
           <tr><td><code>brevo-logo-horizontal.svg / .png</code></td><td>Website header, letterhead, ID cards</td></tr>
           <tr><td><code>brevo-logo-horizontal-reverse.svg / .png</code></td><td>Horizontal logo on claret or dark backgrounds</td></tr>
           <tr><td><code>brevo-logo-mono-claret / black / white</code></td><td>One-colour stamp, embroidery, engraving, photocopies, over photos</td></tr>
+          <tr><td><code>brevo-wordmark.svg / -reverse.svg</code></td><td>BREVO wordmark alone for signs, vans, sleeves and embroidery</td></tr>
+          <tr><td><code>brevo-wordmark-plain-o.svg</code></td><td>Wordmark for letters under 1.5 cm tall, where the star would fill in</td></tr>
           <tr><td><code>brevo-crest.svg / brevo-crest-reverse.svg</code></td><td>Crest alone for blazer, tie, kit and small spaces</td></tr>
           <tr><td><code>brevo-app-icon.svg / .png</code></td><td>App icon and social media profile picture (1024 px PNG)</td></tr>
           <tr><td><code>build_logo.py</code></td><td>Regenerates every file from one source, e.g. if the motto or colours change</td></tr>

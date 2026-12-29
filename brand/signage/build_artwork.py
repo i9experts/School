@@ -21,13 +21,19 @@ def svg(name, style=""):
 
 
 CREST_REV = svg("brevo-crest-reverse.svg", "height:100%;width:auto;display:block")
+
+
+def wm(size, ink, star):
+    """The BREVO Star-O wordmark, scaled so its capitals match text set at font-size `size`."""
+    s = svg("brevo-wordmark.svg", f"height:{size * 0.84:.0f}px;width:auto;display:block")
+    return s.replace("#6E1F2F", ink).replace("#C2A15A", star)
 GROUP = base64.b64encode((ROOT / "uniform/photos/web/10-group-campus.jpg").read_bytes()).decode()
 
 FONTS = ('<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:wght@600&'
-         'family=Marcellus&family=Outfit:wght@400;500&family=Noto+Nastaliq+Urdu:wght@600&display=swap">')
+         'family=Cinzel:wght@900&family=Marcellus&family=Outfit:wght@400;500&family=Noto+Nastaliq+Urdu:wght@600&display=swap">')
 BASE = """<style>*{box-sizing:border-box;margin:0}html,body{width:%dpx;height:%dpx;overflow:hidden}
 body{font-family:Outfit,sans-serif}
-.caps{font-family:Marcellus,serif}.ur{font-family:'Noto Nastaliq Urdu',serif}.disp{font-family:'Cormorant Garamond',serif}
+.caps{font-family:Marcellus,serif}.cz{font-family:Cinzel,serif;font-weight:900}.ur{font-family:'Noto Nastaliq Urdu',serif}.disp{font-family:'Cormorant Garamond',serif}
 </style>"""
 
 pages = {}
@@ -41,7 +47,7 @@ pages["gate-sign"] = (3000, 1000, f"""
   <div style="height:640px">{CREST_REV}</div>
   <div style="width:4px;height:520px;background:#C9A962"></div>
   <div style="display:flex;flex-direction:column;align-items:center;gap:6px">
-    <div class="caps" style="color:#F5EEE6;font-size:190px;letter-spacing:.2em;line-height:1;padding-left:.2em">BREVO</div>
+    {wm(200, "#F5EEE6", "#C9A962")}
     <div class="caps" style="color:#D7BB7A;font-size:78px;letter-spacing:.62em;line-height:1;padding-left:.62em;margin-top:18px">SCHOOL</div>
     <div class="ur" lang="ur" dir="rtl" style="color:#D7BB7A;font-size:120px;line-height:1.9;margin-top:4px">بریوو اسکول</div>
     <div style="color:#F5EEE6;opacity:.8;font-size:46px;letter-spacing:.5em;padding-left:.5em">FAISALABAD</div>
@@ -53,7 +59,7 @@ pages["reception-wall"] = (2400, 1500, f"""
 <div style="position:absolute;inset:0;background:#6E1F2F"></div>
 <div style="position:absolute;inset:0;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:10px">
   <div style="height:560px">{CREST_REV}</div>
-  <div class="caps" style="color:#E2C77E;font-size:150px;letter-spacing:.22em;padding-left:.22em;line-height:1;margin-top:40px">BREVO</div>
+  <div style="margin-top:40px">{wm(170, "#E2C77E", "#E2C77E")}</div>
   <div class="caps" style="color:#E2C77E;font-size:50px;letter-spacing:.5em;padding-left:.5em;margin-top:26px">ADAB · ILM · IHSAN</div>
   <div class="ur" lang="ur" dir="rtl" style="color:#F5EEE6;font-size:92px;line-height:2;margin-top:6px">ادب پہلا قرینہ ہے</div>
 </div>""")
@@ -66,7 +72,7 @@ pages["hoarding"] = (4000, 2000, f"""
 <div style="position:absolute;left:150px;top:150px;width:1780px;display:flex;flex-direction:column;gap:0">
   <div style="display:flex;align-items:center;gap:56px">
     <div style="height:330px">{CREST_REV}</div>
-    <div><div class="caps" style="color:#F5EEE6;font-size:120px;letter-spacing:.2em;line-height:1">BREVO</div>
+    <div>{wm(130, "#F5EEE6", "#C9A962")}
     <div style="color:#D7BB7A;font-size:44px;letter-spacing:.42em;margin-top:22px">SCHOOL · FAISALABAD</div></div>
   </div>
   <div class="disp" style="color:#F5EEE6;font-size:200px;line-height:1;margin-top:120px">Admissions open</div>
@@ -83,7 +89,7 @@ pages["van-livery"] = (3000, 900, f"""
 <div style="position:absolute;left:0;right:0;bottom:300px;height:24px;background:#C9A962"></div>
 <div style="position:absolute;left:180px;top:90px;height:470px;display:flex;align-items:center;gap:70px">
   <div style="height:470px">{svg("brevo-crest.svg", "height:100%;width:auto;display:block")}</div>
-  <div><div class="caps" style="color:#6E1F2F;font-size:170px;letter-spacing:.2em;line-height:1">BREVO</div>
+  <div>{wm(180, "#6E1F2F", "#C2A15A")}
   <div class="caps" style="color:#A8843E;font-size:58px;letter-spacing:.5em;margin-top:26px">SCHOOL · FAISALABAD</div></div>
 </div>
 <div class="ur" lang="ur" dir="rtl" style="position:absolute;right:200px;top:150px;color:#6E1F2F;font-size:130px;line-height:2">بریوو اسکول</div>
@@ -95,7 +101,7 @@ pages["facade-letters"] = (3600, 900, f"""
 <div style="position:absolute;inset:0;background:#8B3A2E"></div>
 <div style="position:absolute;inset:0;display:flex;align-items:center;justify-content:center;gap:110px">
   <div style="height:700px">{CREST_REV}</div>
-  <div class="caps" style="color:#D9B35F;font-size:230px;letter-spacing:.18em;white-space:nowrap;line-height:1;text-shadow:0 10px 18px rgba(0,0,0,.35)">BREVO SCHOOL</div>
+  <div style="display:flex;align-items:flex-end;gap:80px;filter:drop-shadow(0 10px 18px rgba(0,0,0,.35))">{wm(230, "#D9B35F", "#D9B35F")}<div class="cz" style="color:#D9B35F;font-size:230px;letter-spacing:.1em;line-height:.84;white-space:nowrap">SCHOOL</div></div>
 </div>""")
 
 for name, (w, h, body) in pages.items():

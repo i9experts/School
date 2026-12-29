@@ -1,9 +1,12 @@
 #!/usr/bin/env python3
 """Build the official Brevo School logo files (all text outlined to vector paths).
 
-Usage:  python3 build_logo.py <dir-with-Marcellus.ttf-and-Outfit.ttf>
-Fonts:  Marcellus (wordmark, motto) and Outfit 500 (descriptor), both SIL Open Font License,
-        from Google Fonts.
+Usage:  python3 build_logo.py <dir-with-Cinzel.ttf-Marcellus.ttf-and-Outfit.ttf>
+Fonts:  Cinzel Black 900 (wordmark, "Signature Star-O"), Marcellus (motto ribbon) and
+        Outfit 500 (descriptor), all SIL Open Font License, from Google Fonts.
+        The O of BREVO is drawn here, not taken from the font: a heavy ring with the
+        crest's eight-point star inside. Below about 1.5 cm letter height use the
+        plain-O wordmark (brevo-wordmark-plain-o.svg).
 Output: SVG files next to this script.
 """
 import math
@@ -108,6 +111,46 @@ def quad_tangent(p0, p1, p2, t):
 
 
 MARCELLUS = Font(FONTDIR / "Marcellus.ttf")
+CINZEL = Font(FONTDIR / "Cinzel.ttf")
+
+
+# ---- Wordmark: Cinzel Black with the Signature Star-O --------------------------
+def circle_d(cx, cy, r):
+    return (f"M{cx - r:.2f} {cy:.2f} a{r:.2f} {r:.2f} 0 1 0 {2 * r:.2f} 0 "
+            f"a{r:.2f} {r:.2f} 0 1 0 {-2 * r:.2f} 0 Z")
+
+
+def star_d(cx, cy, h):
+    """Eight-point star: two squares of half-side h, the second turned 45 degrees."""
+    sq = f"M{cx - h:.2f} {cy - h:.2f} h{2 * h:.2f} v{2 * h:.2f} h{-2 * h:.2f} Z"
+    k = h * math.sqrt(2)
+    dm = f"M{cx:.2f} {cy - k:.2f} L{cx + k:.2f} {cy:.2f} L{cx:.2f} {cy + k:.2f} L{cx - k:.2f} {cy:.2f} Z"
+    return sq + " " + dm
+
+
+def wordmark(size, track, cx, baseline, ink, star, star_o=True):
+    """BREVO centred on cx. Returns SVG elements. star = colour of the star inside the O."""
+    if not star_o:
+        return f'<path fill="{ink}" d="{CINZEL.line(NAME, size, track, cx, baseline)}"/>'
+    f = CINZEL
+    s = size / f.upm
+    g = f.f["glyf"][f.glyph("O")[0]]
+    # The ring is round, the font's O is wider: pull the ring 40% of the difference
+    # towards the V, and re-centre the whole word.
+    pull = ((g.xMax - g.xMin) - (g.yMax - g.yMin)) * s * 0.4
+    x = cx - f.width(NAME, size, track) / 2 + pull / 2
+    letters = []
+    for ch in NAME[:-1]:
+        letters.append(f.draw(ch, (s, 0, 0, -s, x, baseline)))
+        x += f.glyph(ch)[1] * s + track * size
+    R = (g.yMax - g.yMin) * s / 2
+    ocx = x + (g.xMin + g.xMax) * s / 2 - pull
+    ocy = baseline - (g.yMax + g.yMin) * s / 2
+    ring = circle_d(ocx, ocy, R) + " " + circle_d(ocx, ocy, R * 0.6)
+    out = f'<path fill="{ink}" d="{" ".join(letters)}"/>'
+    out += f'<path fill="{ink}" fill-rule="evenodd" d="{ring}"/>'
+    out += f'<path fill="{star}" d="{star_d(ocx, ocy, R * 0.3)}"/>'
+    return out
 OUTFIT = Font(FONTDIR / "Outfit.ttf")
 
 
@@ -178,7 +221,10 @@ def place(inner, x, y, scale):
 W = 300
 
 
-def stacked(cP, cS, band, tail, rtext, name, desc, bg=None):
+WM_SIZE, WM_TRACK = 44, 0.1
+
+
+def stacked(cP, cS, band, tail, rtext, name, desc, bg=None, star=GOLD):
     body = ""
     if bg:
         body += f'<rect width="{W}" height="262" fill="{bg}"/>'
@@ -187,17 +233,17 @@ def stacked(cP, cS, band, tail, rtext, name, desc, bg=None):
         y0 = 0
     body += place(crest(cP, cS), 75, y0, 1.5)
     body += place(ribbon(band, tail, rtext), 35, y0 + 126, 230 / 240)
-    body += f'<path fill="{name}" d="{MARCELLUS.line(NAME, 40, 0.22, W / 2, y0 + 214)}"/>'
+    body += wordmark(WM_SIZE, WM_TRACK, W / 2, y0 + 215, name, star)
     body += f'<path fill="{desc}" d="{OUTFIT.line(DESCRIPTOR, 11, 0.32, W / 2, y0 + 238)}"/>'
     return body, (262 if bg else 246)
 
 
-def horizontal(cP, cS, name, desc):
-    nw = MARCELLUS.width(NAME, 36, 0.2)
+def horizontal(cP, cS, name, desc, star=GOLD):
+    nw = CINZEL.width(NAME, 40, 0.08)
     dw = OUTFIT.width(DESCRIPTOR, 10.5, 0.3)
     tx = 122
     body = place(crest(cP, cS), 0, 0, 1.0)
-    body += f'<path fill="{name}" d="{MARCELLUS.line_left(NAME, 36, 0.2, tx, 56)}"/>'
+    body += wordmark(40, 0.08, tx + nw / 2, 58, name, star)
     body += f'<path fill="{desc}" d="{OUTFIT.line_left(DESCRIPTOR, 10.5, 0.3, tx + 1, 78)}"/>'
     return body, tx + max(nw, dw) + 2, 104
 
@@ -222,7 +268,7 @@ def mono_stacked(colour, uid):
     body = (f'<defs><mask id="s{uid}" maskUnits="userSpaceOnUse" x="0" y="0" width="{W}" height="180">'
             f'{stencil}</mask></defs>'
             f'<rect width="{W}" height="180" fill="{colour}" mask="url(#s{uid})"/>')
-    body += f'<path fill="{colour}" d="{MARCELLUS.line(NAME, 40, 0.22, W / 2, 214)}"/>'
+    body += wordmark(WM_SIZE, WM_TRACK, W / 2, 215, colour, colour)
     body += f'<path fill="{colour}" d="{OUTFIT.line(DESCRIPTOR, 11, 0.32, W / 2, 238)}"/>'
     return body
 
@@ -241,13 +287,13 @@ write("brevo-crest-reverse.svg", svg(100, 104, crest(GOLD_LIGHT, CLARET), T + " 
 # 2. Primary stacked logo
 b, h = stacked(CLARET, GOLD, GOLD, CLARET_DEEP, CLARET, CLARET, CLARET)
 write("brevo-logo-primary.svg", svg(W, h, b, T))
-b, h = stacked(GOLD_LIGHT, CLARET, GOLD_LIGHT, GOLD_DEEP, CLARET, LINEN, GOLD_LIGHT, bg=CLARET)
+b, h = stacked(GOLD_LIGHT, CLARET, GOLD_LIGHT, GOLD_DEEP, CLARET, LINEN, GOLD_LIGHT, bg=CLARET, star=GOLD_LIGHT)
 write("brevo-logo-primary-on-claret.svg", svg(W, h, b, T))
 
 # 3. Horizontal logo
 b, w, h = horizontal(CLARET, GOLD, CLARET, CLARET)
 write("brevo-logo-horizontal.svg", svg(w, h, b, T))
-b, w, h = horizontal(GOLD_LIGHT, CLARET, LINEN, GOLD_LIGHT)
+b, w, h = horizontal(GOLD_LIGHT, CLARET, LINEN, GOLD_LIGHT, star=GOLD_LIGHT)
 write("brevo-logo-horizontal-reverse.svg", svg(w, h, b, T))
 
 # 4. Single-colour versions (stamps, embroidery in one thread, engraving, fax/photocopy)
@@ -258,3 +304,11 @@ write("brevo-logo-mono-white.svg", svg(W, 246, mono_stacked("#FFFFFF", "w"), T))
 # 5. App icon / social avatar (square, claret ground)
 icon = f'<rect width="512" height="512" fill="{CLARET}"/>' + place(crest(GOLD_LIGHT, CLARET), 106, 100, 3.0)
 write("brevo-app-icon.svg", svg(512, 512, icon, T + " app icon"))
+
+# 6. Wordmark only (signs, vans, sleeves, embroidery). Plain-O version for letters under ~1.5 cm.
+ww = CINZEL.width(NAME, 100, 0.1)
+pad = 6
+write("brevo-wordmark.svg", svg(ww + 2 * pad, 84, wordmark(100, 0.1, ww / 2 + pad, 78, CLARET, GOLD), T))
+write("brevo-wordmark-reverse.svg", svg(ww + 2 * pad, 84, f'<rect width="{ww + 2 * pad:.0f}" height="84" fill="{CLARET}"/>'
+      + wordmark(100, 0.1, ww / 2 + pad, 78, LINEN, GOLD_LIGHT), T))
+write("brevo-wordmark-plain-o.svg", svg(ww + 2 * pad, 84, wordmark(100, 0.1, ww / 2 + pad, 78, CLARET, GOLD, star_o=False), T))
