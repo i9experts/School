@@ -1,9 +1,9 @@
 // Render the feasibility report HTML to an A4 PDF.
-// Usage: node render_pdf.js <report.html> <out.pdf>
+// Usage: node render_pdf.js <report.html> <out.pdf> [footer title]
 const { chromium } = require('playwright');
 const fs = require('fs');
 (async () => {
-  const [src, out] = process.argv.slice(2);
+  const [src, out, title = 'Brevo School, Faisalabad · Feasibility study'] = process.argv.slice(2);
   const b = await chromium.launch();
   const p = await b.newPage();
   const html = fs.readFileSync(src, 'utf8');
@@ -14,7 +14,7 @@ const fs = require('fs');
     path: out, format: 'A4', printBackground: true,
     margin: { top: '14mm', bottom: '16mm', left: '12mm', right: '12mm' },
     displayHeaderFooter: true, headerTemplate: '<div></div>',
-    footerTemplate: '<div style="width:100%;font:8px Arial;color:#888;text-align:center">Brevo School, Faisalabad · Feasibility study · Page <span class="pageNumber"></span> of <span class="totalPages"></span></div>',
+    footerTemplate: `<div style="width:100%;font:8px Arial;color:#888;text-align:center">${title} · Page <span class="pageNumber"></span> of <span class="totalPages"></span></div>`,
   });
   await b.close();
   console.log('pdf', out);

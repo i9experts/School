@@ -1,0 +1,286 @@
+<!DOCTYPE html>
+<html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Brevo network expansion study</title>
+<meta name="claude:search" content="A study of opening Brevo School campuses in Lahore, Karachi and Islamabad after Faisalabad: city comparison, opening rules for each campus, a group financial model with cash charts, the levers that make the network investable, funding needed from investors, risks and next steps. A school network expansion plan or multi-campus business case.">
+<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:wght@500;600&family=Marcellus&family=Outfit:wght@300;400;500;600&display=swap">
+<style>
+/* Layout: a report — claret cover band, a sticky contents rail on wide screens, numbered chapters (the order is the argument), tables and two to-scale charts. */
+:root{
+  --bg:#FAF8F5; --surface:#FFFFFF; --fg:#2A1418; --muted:#6F5F60; --line:#E6DEDA; --accent:#6E1F2F; --chip:#F3ECE4;
+  --claret:#6E1F2F; --gold:#C2A15A; --neg:#B3261E; --pos:#2E6B3F;
+  --display:"Cormorant Garamond", Georgia, serif; --caps:"Marcellus", Georgia, serif; --sans:"Outfit","Segoe UI",system-ui,sans-serif;
+}
+@media (prefers-color-scheme: dark){ :root:not([data-theme="light"]){ --bg:#140C0E; --surface:#1E1416; --fg:#F2E9E6; --muted:#B4A3A3; --line:#3A2A2D; --accent:#E2BE76; --chip:#2A1D20; --claret:#C9677C; --gold:#E2BE76; --neg:#FF8A80; --pos:#7FCF95; color-scheme:dark } }
+:root[data-theme="dark"]{ --bg:#140C0E; --surface:#1E1416; --fg:#F2E9E6; --muted:#B4A3A3; --line:#3A2A2D; --accent:#E2BE76; --chip:#2A1D20; --claret:#C9677C; --gold:#E2BE76; --neg:#FF8A80; --pos:#7FCF95; color-scheme:dark }
+*{box-sizing:border-box}
+body{background:var(--bg);color:var(--fg);font-family:var(--sans);font-size:16px;line-height:1.6}
+.cover{background:#6E1F2F;color:#F5EEE6;box-shadow:inset 0 -6px 0 #C9A962}
+.cover .in{max-width:1180px;margin:0 auto;padding-left:max(16px,env(safe-area-inset-left,0px));padding-right:max(16px,env(safe-area-inset-right,0px));padding-block:40px 48px;display:grid;gap:18px}
+.hlogo{width:260px;height:auto;display:block}
+.cover h1{font-family:var(--display);font-weight:600;font-size:clamp(36px,6vw,62px);line-height:1.03;margin:10px 0 0;max-width:18ch;text-wrap:balance}
+.cover p{margin:0;max-width:70ch;color:#EADBD3}
+.meta{display:flex;flex-wrap:wrap;gap:8px 22px;font-size:13px;letter-spacing:.06em;text-transform:uppercase;color:#D7BB7A}
+.wrap{max-width:1180px;margin:0 auto;padding-left:max(16px,env(safe-area-inset-left,0px));padding-right:max(16px,env(safe-area-inset-right,0px));padding-block:40px 80px;display:grid;grid-template-columns:220px minmax(0,1fr);gap:48px}
+nav{position:sticky;top:20px;align-self:start;font-size:14px}
+nav ol{margin:0;padding-left:20px;display:grid;gap:6px;color:var(--muted)}
+nav a{color:var(--muted);text-decoration:none} nav a:hover{color:var(--accent)}
+main{display:flex;flex-direction:column;gap:56px;min-width:0}
+section > h2{font-family:var(--display);font-weight:600;font-size:34px;line-height:1.1;margin:0 0 6px}
+.num{font-family:var(--caps);font-size:13px;letter-spacing:.2em;color:var(--accent)}
+h3{font-size:17px;font-weight:600;margin:24px 0 6px}
+p{margin:0 0 12px;max-width:72ch}
+ul,ol.l{margin:0 0 12px;padding-left:20px;max-width:72ch;display:grid;gap:4px}
+.verdict{background:var(--surface);border:1px solid var(--line);border-left:5px solid var(--claret);border-radius:6px;padding:22px 24px;display:grid;gap:10px}
+.verdict p{margin:0}
+.kpis{display:grid;grid-template-columns:repeat(4,1fr);gap:12px;margin:18px 0}
+.kpi{background:var(--surface);border:1px solid var(--line);border-radius:6px;padding:14px 16px}
+.kpi b{display:block;font-family:var(--display);font-size:30px;font-weight:600;line-height:1.1;font-variant-numeric:tabular-nums}
+.kpi span{font-size:13px;color:var(--muted)}
+.kpi.warn b{color:var(--neg)}
+.tw{overflow-x:auto;border:1px solid var(--line);border-radius:6px;background:var(--surface);margin:12px 0}
+table{border-collapse:collapse;width:100%;font-size:14px}
+th,td{padding:8px 12px;border-bottom:1px solid var(--line);text-align:left;vertical-align:top}
+th{font-size:12px;font-weight:500;letter-spacing:.05em;text-transform:uppercase;color:var(--muted)}
+th small{display:block;text-transform:none;letter-spacing:0;font-size:11px}
+td.n,.yt td:not(:first-child){text-align:right;font-variant-numeric:tabular-nums;white-space:nowrap}
+.yt{min-width:900px}
+.yt tr.b td{font-weight:600}
+td.neg{color:var(--neg)}
+.chart{width:100%;height:auto;display:block;margin:8px 0 4px}
+.chart .gr{stroke:var(--line);stroke-width:1} .chart .gr.zero{stroke:var(--muted)}
+.chart .ax{fill:var(--muted);font-size:12px;font-family:var(--sans)}
+.chart .ann{fill:var(--neg);font-size:13px;font-family:var(--sans)}
+.legend{display:flex;gap:18px;font-size:13px;color:var(--muted)}
+.legend i{display:inline-block;width:12px;height:12px;border-radius:2px;margin-right:6px;vertical-align:-1px}
+.cards{display:grid;grid-template-columns:repeat(2,1fr);gap:14px;margin:12px 0}
+.card{background:var(--surface);border:1px solid var(--line);border-radius:6px;padding:16px 18px}
+.card h4{margin:0 0 6px;font-size:16px;font-weight:600}
+.card p{margin:0;font-size:14.5px;color:var(--muted)}
+.card .eff{display:block;margin-top:8px;font-size:13px;color:var(--accent);font-weight:500}
+.org{display:grid;gap:10px;justify-items:center;margin:16px 0}
+.org .row{display:flex;flex-wrap:wrap;gap:10px;justify-content:center}
+.org .box{background:var(--surface);border:1px solid var(--line);border-top:3px solid var(--claret);border-radius:4px;padding:8px 14px;font-size:14px;text-align:center;min-width:150px}
+.org .box small{display:block;color:var(--muted);font-size:12px}
+.org .box.top{border-top-color:var(--gold)}
+.org .ar{color:var(--muted);font-size:18px;line-height:1}
+.tl{display:grid;gap:0;border-left:2px solid var(--gold);margin:12px 0 12px 6px}
+.tl div{position:relative;padding:0 0 14px 22px}
+.tl div::before{content:"";position:absolute;left:-7px;top:6px;width:12px;height:12px;border-radius:50%;background:var(--claret)}
+.tl b{display:block;font-size:13px;letter-spacing:.06em;text-transform:uppercase;color:var(--accent)}
+.risk td:first-child{font-weight:500}
+.pill{display:inline-block;font-size:12px;padding:2px 9px;border-radius:99px;background:var(--chip)}
+.pill.h{background:#F6D6D3;color:#7A1A12} .pill.mid{background:#F5E7C6;color:#6A4A0A} .pill.l{background:#DDEBDD;color:#1F4A2A}
+.note{font-size:13px;color:var(--muted)}
+.src{font-size:13px;color:var(--muted)} .src a{color:var(--muted)}
+@media (max-width:900px){ .wrap{grid-template-columns:1fr} nav{position:static} .kpis{grid-template-columns:1fr 1fr} .cards{grid-template-columns:1fr} }
+
+.bars{display:grid;gap:10px;margin:14px 0}
+.bar{display:grid;grid-template-columns:minmax(0,1.4fr) minmax(0,1fr) 3.2em 9.5em;gap:12px;align-items:center;font-size:14px}
+.bar i{height:12px;background:var(--chip);border-radius:6px;overflow:hidden} .bar b{display:block;height:100%;background:var(--claret)}
+.bar:last-child b{background:var(--gold)} .bar em{font-style:normal;font-weight:600;text-align:right} .bar small{color:var(--muted)}
+.yt.half{min-width:640px}
+.gate{counter-reset:g;display:grid;gap:8px;padding:0;list-style:none;max-width:none}
+.gate li{background:var(--surface);border:1px solid var(--line);border-radius:6px;padding:12px 16px;display:grid;grid-template-columns:2em minmax(0,1fr);gap:8px}
+.gate li::before{counter-increment:g;content:counter(g);font-family:var(--display);font-size:24px;color:var(--accent);line-height:1}
+@media (max-width:700px){.bar{grid-template-columns:1fr 3em;} .bar i,.bar small{grid-column:1/-1}}
+@media print{
+  nav{display:none} .wrap{grid-template-columns:1fr;padding-block:20px} body{background:#fff;font-size:11pt}
+  .num{display:block;break-after:avoid} section{break-inside:auto} .tw,.verdict,.kpis,.card,.org,table,svg{break-inside:avoid} section > h2{break-after:avoid}
+  .cover{-webkit-print-color-adjust:exact;print-color-adjust:exact}
+}
+
+</style></head><body>
+<header class="cover"><div class="in">
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 294 104" class="hlogo" role="img" aria-label="Brevo School"><title>Brevo School</title><g transform="translate(0.00 0.00) scale(1.0000)">
+<path fill="#C9A962" d="M14 12 Q50 2 86 12 L86 50 C86 76 69 91 50 99 C31 91 14 76 14 50 Z"/>
+<path fill="none" stroke="#6E1F2F" stroke-width="1.4" d="M20 15.5 Q50 7 80 15.5 L80 50 C80 72 66 85 50 92 C34 85 20 72 20 50 Z"/>
+<g fill="#6E1F2F">
+  <rect x="46.5" y="13.5" width="7" height="7"/>
+  <rect x="46.5" y="13.5" width="7" height="7" transform="rotate(45 50 17)"/>
+</g>
+<circle fill="#C9A962" cx="50" cy="17" r="1.8"/>
+<g fill="none" stroke="#6E1F2F" stroke-width="1.3" stroke-linecap="round">
+  <path d="M38 85 Q29 75 30 56"/><path d="M62 85 Q71 75 70 56"/>
+</g>
+<g fill="#6E1F2F"><ellipse cx="34.2" cy="79.5" rx="4.6" ry="2" transform="rotate(-50 34.2 79.5)"/><ellipse cx="65.8" cy="79.5" rx="4.6" ry="2" transform="rotate(50 65.8 79.5)"/><ellipse cx="31.3" cy="72" rx="4.6" ry="2" transform="rotate(-70 31.3 72)"/><ellipse cx="68.7" cy="72" rx="4.6" ry="2" transform="rotate(70 68.7 72)"/><ellipse cx="30.2" cy="64.5" rx="4.6" ry="2" transform="rotate(-85 30.2 64.5)"/><ellipse cx="69.8" cy="64.5" rx="4.6" ry="2" transform="rotate(85 69.8 64.5)"/><ellipse cx="30.6" cy="57.5" rx="4.6" ry="2" transform="rotate(-100 30.6 57.5)"/><ellipse cx="69.4" cy="57.5" rx="4.6" ry="2" transform="rotate(100 69.4 57.5)"/>
+  <rect x="49.4" y="22.5" width="1.2" height="4.5"/>
+  <path d="M44.5 36 Q44.5 29.5 50 26.5 Q55.5 29.5 55.5 36 Z"/>
+  <path d="M41.5 36 L41.5 32.5 L42.75 30 L44 32.5 L44 36 Z"/>
+  <path d="M56 36 L56 32.5 L57.25 30 L58.5 32.5 L58.5 36 Z"/>
+  <rect x="40.5" y="36" width="19" height="3"/>
+  <rect x="43.5" y="39" width="13" height="8"/>
+  <rect x="41.5" y="47" width="17" height="3"/>
+  <rect x="43" y="50" width="14" height="28"/>
+  <rect x="39" y="78" width="22" height="5"/>
+  <rect x="36" y="83" width="28" height="3"/>
+</g>
+<g fill="#C9A962">
+  <path d="M48.6 45.5 L48.6 42.5 Q50 40.6 51.4 42.5 L51.4 45.5 Z"/>
+  <circle cx="50" cy="57" r="4.4"/>
+  <path d="M46.8 78 L46.8 70 Q50 65.5 53.2 70 L53.2 78 Z"/>
+</g>
+<g fill="none" stroke="#6E1F2F" stroke-width="1.1" stroke-linecap="round">
+  <line x1="50" y1="57" x2="50" y2="54.2"/><line x1="50" y1="57" x2="52.3" y2="58.2"/>
+</g></g><path fill="#F5EEE6" d="M129.304 30.0H137.94400000000002Q140.94400000000002 30.0 143.464 30.6Q145.984 31.2 147.524 32.7Q149.06400000000002 34.2 149.06400000000002 36.96Q149.06400000000002 38.879999999999995 148.30400000000003 40.16Q147.544 41.44 146.36400000000003 42.08Q145.18400000000003 42.72 143.824 42.76Q145.78400000000002 42.84 147.44400000000002 43.72Q149.104 44.6 150.104 46.18Q151.104 47.76 151.104 50.0Q151.104 52.76 149.484 54.54Q147.864 56.32 145.044 57.16Q142.22400000000002 58.0 138.584 58.0H134.94400000000002Q134.94400000000002 58.0 134.964 57.480000000000004Q134.984 56.96 134.984 56.46Q134.984 55.96 134.984 55.96H135.824Q137.424 55.96 138.764 55.32Q140.104 54.68 140.904 53.239999999999995Q141.704 51.8 141.704 49.4Q141.704 47.96 141.38400000000001 46.82Q141.06400000000002 45.68 140.44400000000002 44.86Q139.824 44.04 138.88400000000001 43.620000000000005Q137.94400000000002 43.2 136.66400000000002 43.2V42.84Q137.62400000000002 42.84 138.34400000000002 42.480000000000004Q139.06400000000002 42.12 139.524 41.459999999999994Q139.984 40.8 140.224 39.82Q140.464 38.84 140.464 37.599999999999994Q140.464 35.44 139.844 34.22Q139.22400000000002 33.0 138.18400000000003 32.5Q137.144 32.0 135.824 32.0H129.704Q129.704 31.96 129.604 31.48Q129.50400000000002 31.0 129.404 30.5Q129.304 30.0 129.304 30.0ZM135.304 30.0V58.0H127.10400000000001V30.0ZM127.22400000000002 55.08V58.0H124.02400000000002V57.6Q124.10400000000001 57.6 124.30400000000002 57.6Q124.50400000000002 57.6 124.54400000000001 57.6Q125.58400000000002 57.6 126.32400000000001 56.86Q127.06400000000001 56.12 127.10400000000001 55.08ZM127.22400000000002 32.92H127.10400000000001Q127.06400000000001 31.88 126.32400000000001 31.14Q125.58400000000002 30.4 124.54400000000001 30.4Q124.50400000000002 30.4 124.30400000000002 30.4Q124.10400000000001 30.4 124.02400000000002 30.4V30.0H127.22400000000002Z M167.464 30.0H172.304Q174.104 30.0 175.984 30.32Q177.864 30.64 179.424 31.46Q180.984 32.28 181.94400000000002 33.76Q182.904 35.239999999999995 182.904 37.56Q182.904 39.08 182.344 40.7Q181.78400000000002 42.32 180.404 43.54Q179.024 44.76 176.50400000000002 45.16Q178.18400000000003 45.64 179.42400000000004 46.8Q180.66400000000002 47.96 181.38400000000001 49.16Q181.464 49.28 181.784 49.84Q182.104 50.4 182.604 51.22Q183.104 52.04 183.66400000000002 52.92Q184.22400000000002 53.8 184.78400000000002 54.56Q185.704 55.8 186.38400000000001 56.44Q187.06400000000002 57.08 187.764 57.32Q188.464 57.56 189.424 57.6V58.0H184.424Q182.024 58.0 179.984 57.72Q177.94400000000002 57.44 176.324 56.480000000000004Q174.704 55.52 173.464 53.44Q173.024 52.72 172.744 52.0Q172.464 51.28 172.264 50.6Q172.06400000000002 49.92 171.92400000000004 49.3Q171.78400000000002 48.68 171.66400000000002 48.099999999999994Q171.544 47.519999999999996 171.38400000000001 47.0Q170.984 45.56 170.424 45.04Q169.864 44.519999999999996 169.304 44.32V43.92Q169.464 43.92 169.664 43.92Q169.864 43.92 169.94400000000002 43.92Q171.06400000000002 43.92 171.94400000000002 43.4Q172.824 42.879999999999995 173.424 41.8Q174.024 40.72 174.22400000000002 39.0Q174.264 38.68 174.30400000000003 38.3Q174.34400000000002 37.92 174.304 37.36Q174.144 34.4 172.844 33.239999999999995Q171.544 32.08 169.744 32.08Q169.544 32.08 169.224 32.08Q168.904 32.08 168.54399999999998 32.08Q168.184 32.08 167.864 32.08Q167.864 32.08 167.764 31.56Q167.66400000000002 31.04 167.56400000000002 30.52Q167.464 30.0 167.464 30.0ZM167.984 30.0V58.0H159.744V30.0ZM159.864 55.08V58.0H156.66400000000002V57.6Q156.744 57.6 156.94400000000002 57.6Q157.144 57.6 157.184 57.6Q158.22400000000002 57.6 158.964 56.86Q159.704 56.12 159.744 55.08ZM159.864 32.92H159.744Q159.704 31.88 158.964 31.14Q158.22400000000002 30.4 157.184 30.4Q157.144 30.4 156.94400000000002 30.4Q156.744 30.4 156.66400000000002 30.4V30.0H159.864ZM167.864 55.08H167.984Q167.984 56.12 168.74400000000003 56.86Q169.50400000000002 57.6 170.544 57.6Q170.62400000000002 57.6 170.80400000000003 57.6Q170.984 57.6 171.024 57.6V58.0H167.864Z M202.66400000000002 30.0V58.0H194.46400000000003V30.0ZM213.06400000000002 55.96 214.66400000000002 58.0H202.54400000000004V55.96ZM211.74400000000003 43.2V45.2H202.54400000000004V43.2ZM213.86400000000003 30.0V32.04H202.54400000000004V30.0ZM216.30400000000003 48.72 214.78400000000002 58.0H206.14400000000003L207.58400000000003 55.96Q209.50400000000002 55.96 211.16400000000002 55.1Q212.824 54.24 214.06400000000002 52.620000000000005Q215.30400000000003 51.0 215.90400000000002 48.72ZM211.74400000000003 45.12V49.76H211.34400000000002V49.56Q211.34400000000002 47.68 210.12400000000002 46.46Q208.90400000000002 45.24 207.02400000000003 45.2V45.12ZM211.74400000000003 38.64V43.28H207.02400000000003V43.2Q208.90400000000002 43.16 210.144 41.92Q211.38400000000001 40.68 211.34400000000002 38.8V38.64ZM213.86400000000003 31.919999999999998V37.519999999999996H213.46400000000003V37.2Q213.46400000000003 34.8 212.10400000000004 33.42Q210.74400000000003 32.04 208.30400000000003 32.0V31.919999999999998ZM213.86400000000003 29.28V30.439999999999998L208.98400000000004 30.0Q209.86400000000003 30.0 210.84400000000002 29.88Q211.824 29.759999999999998 212.66400000000002 29.599999999999998Q213.50400000000002 29.439999999999998 213.86400000000003 29.28ZM194.58400000000003 55.08V58.0H191.38400000000001V57.6Q191.38400000000001 57.6 191.644 57.6Q191.90400000000002 57.6 191.90400000000002 57.6Q192.94400000000002 57.6 193.68400000000003 56.86Q194.42400000000004 56.12 194.46400000000003 55.08ZM194.58400000000003 32.92H194.46400000000003Q194.42400000000004 31.88 193.68400000000003 31.14Q192.94400000000002 30.4 191.90400000000002 30.4Q191.90400000000002 30.4 191.644 30.4Q191.38400000000001 30.4 191.38400000000001 30.4V30.0H194.58400000000003Z M234.824 58.96 221.02400000000003 30.24H230.62400000000002L238.34400000000002 48.72ZM234.824 58.96V52.72L244.66400000000002 30.12H247.90400000000002L237.46400000000003 53.0Q237.30400000000003 53.36 236.94400000000002 54.14Q236.58400000000003 54.92 236.204 55.84Q235.824 56.76 235.544 57.599999999999994Q235.264 58.44 235.18400000000003 58.96ZM243.42400000000004 32.92Q243.98400000000004 31.72 243.34400000000002 31.06Q242.704 30.4 241.90400000000002 30.4H241.544V30.0H250.46400000000003V30.4Q250.46400000000003 30.4 250.28400000000002 30.4Q250.104 30.4 250.104 30.4Q249.22400000000002 30.4 248.24400000000003 30.979999999999997Q247.264 31.56 246.62400000000002 32.92ZM231.74400000000003 32.92H222.30400000000003Q221.66400000000002 31.56 220.68400000000003 30.979999999999997Q219.704 30.4 218.78400000000002 30.4Q218.78400000000002 30.4 218.62400000000002 30.4Q218.46400000000003 30.4 218.46400000000003 30.4V30.0H233.62400000000002V30.4H233.264Q232.50400000000002 30.4 231.92400000000004 31.06Q231.34400000000002 31.72 231.74400000000003 32.92Z"/><path fill="#F5EEE6" fill-rule="evenodd" d="M253.88 44.00 a14.56 14.56 0 1 0 29.12 0 a14.56 14.56 0 1 0 -29.12 0 Z M259.70 44.00 a8.74 8.74 0 1 0 17.47 0 a8.74 8.74 0 1 0 -17.47 0 Z"/><path fill="#C9A962" d="M264.07 39.63 h8.74 v8.74 h-8.74 Z M268.44 37.82 L274.61 44.00 L268.44 50.18 L262.26 44.00 Z"/><path fill="#C9A962" d="M125.8455 78.105Q124.974 78.105 124.36500000000001 77.78999999999999Q123.756 77.475 123.273 76.866L124.092 76.047Q124.3965 76.488 124.8165 76.73474999999999Q125.2365 76.9815 125.8875 76.9815Q126.4965 76.9815 126.85875 76.7295Q127.221 76.4775 127.221 76.0365Q127.221 75.669 127.03200000000001 75.43799999999999Q126.843 75.207 126.53325000000001 75.05475Q126.2235 74.9025 125.85075 74.78175Q125.478 74.661 125.10525 74.50874999999999Q124.7325 74.3565 124.42275000000001 74.12549999999999Q124.113 73.8945 123.924 73.52699999999999Q123.735 73.1595 123.735 72.5925Q123.735 71.9415 124.05525 71.48475Q124.3755 71.028 124.92150000000001 70.7865Q125.4675 70.545 126.1395 70.545Q126.864 70.545 127.43625 70.82849999999999Q128.0085 71.112 128.3655 71.553L127.5465 72.372Q127.2315 72.015 126.89025000000001 71.84174999999999Q126.549 71.6685 126.108 71.6685Q125.562 71.6685 125.25225 71.889Q124.9425 72.1095 124.9425 72.5085Q124.9425 72.8445 125.13149999999999 73.04925Q125.3205 73.254 125.63024999999999 73.39574999999999Q125.94 73.5375 126.31275 73.6635Q126.6855 73.7895 127.05825 73.947Q127.431 74.1045 127.74074999999999 74.35125Q128.0505 74.598 128.23950000000002 74.9865Q128.4285 75.375 128.4285 75.963Q128.4285 76.95 127.73025000000001 77.5275Q127.032 78.105 125.8455 78.105Z M136.125 78.105Q135.327 78.105 134.64974999999998 77.81625Q133.9725 77.5275 133.4685 77.00775Q132.9645 76.488 132.6915 75.80025Q132.4185 75.1125 132.4185 74.325Q132.4185 73.5375 132.6915 72.84975Q132.9645 72.162 133.4685 71.64750000000001Q133.9725 71.133 134.64974999999998 70.839Q135.327 70.545 136.125 70.545Q137.0175 70.545 137.6685 70.839Q138.3195 71.133 138.8235 71.637L138.0045 72.456Q137.679 72.099 137.21175 71.8995Q136.7445 71.7 136.125 71.7Q135.579 71.7 135.1275 71.88900000000001Q134.676 72.078 134.34525 72.42975Q134.0145 72.7815 133.836 73.2645Q133.6575 73.7475 133.6575 74.325Q133.6575 74.9025 133.836 75.38550000000001Q134.0145 75.8685 134.34525 76.22025Q134.676 76.572 135.1275 76.761Q135.579 76.95 136.125 76.95Q136.797 76.95 137.26425 76.74525Q137.7315 76.5405 138.057 76.1835L138.876 77.0025Q138.372 77.517 137.6895 77.811Q137.007 78.105 136.125 78.105Z M143.10750000000002 78.0V70.65H144.31500000000003V78.0ZM147.78 78.0V70.65H148.9875V78.0ZM143.937 74.745V73.6425H148.04250000000002V74.745Z M157.11450000000002 78.105Q156.32700000000003 78.105 155.64450000000002 77.811Q154.96200000000002 77.517 154.44750000000002 76.99725000000001Q153.93300000000002 76.4775 153.64425 75.78975Q153.3555 75.102 153.3555 74.3145Q153.3555 73.527 153.64425 72.84450000000001Q153.93300000000002 72.162 154.44225 71.64225Q154.9515 71.1225 155.62875000000003 70.83375000000001Q156.306 70.545 157.0935 70.545Q157.88100000000003 70.545 158.55825000000004 70.83375000000001Q159.23550000000003 71.1225 159.75000000000003 71.64225Q160.26450000000003 72.162 160.55325000000002 72.84975Q160.842 73.5375 160.842 74.325Q160.842 75.1125 160.55325000000002 75.80025Q160.26450000000003 76.488 159.75525000000002 77.0025Q159.246 77.517 158.56875000000002 77.811Q157.8915 78.105 157.11450000000002 78.105ZM157.0935 76.95Q157.83900000000003 76.95 158.40075000000002 76.614Q158.9625 76.278 159.28275000000002 75.68475000000001Q159.603 75.0915 159.603 74.3145Q159.603 73.737 159.41925000000003 73.25925Q159.23550000000003 72.7815 158.89950000000005 72.42975Q158.56350000000003 72.078 158.10675000000003 71.88900000000001Q157.65 71.7 157.0935 71.7Q156.35850000000002 71.7 155.79675000000003 72.03075000000001Q155.235 72.3615 154.91475000000003 72.9495Q154.5945 73.5375 154.5945 74.3145Q154.5945 74.892 154.77825 75.38024999999999Q154.96200000000002 75.8685 155.29275 76.215Q155.6235 76.5615 156.08550000000002 76.75575Q156.5475 76.95 157.0935 76.95Z M168.60150000000002 78.105Q167.81400000000002 78.105 167.13150000000002 77.811Q166.449 77.517 165.9345 76.99725000000001Q165.42000000000002 76.4775 165.13125000000002 75.78975Q164.8425 75.102 164.8425 74.3145Q164.8425 73.527 165.13125000000002 72.84450000000001Q165.42000000000002 72.162 165.92925000000002 71.64225Q166.4385 71.1225 167.11575 70.83375000000001Q167.793 70.545 168.5805 70.545Q169.36800000000002 70.545 170.04525 70.83375000000001Q170.72250000000003 71.1225 171.23700000000002 71.64225Q171.75150000000002 72.162 172.04025000000001 72.84975Q172.329 73.5375 172.329 74.325Q172.329 75.1125 172.04025000000001 75.80025Q171.75150000000002 76.488 171.24225 77.0025Q170.733 77.517 170.05575 77.811Q169.3785 78.105 168.60150000000002 78.105ZM168.5805 76.95Q169.32600000000002 76.95 169.88775 76.614Q170.4495 76.278 170.76975 75.68475000000001Q171.09 75.0915 171.09 74.3145Q171.09 73.737 170.90625 73.25925Q170.72250000000003 72.7815 170.3865 72.42975Q170.0505 72.078 169.59375 71.88900000000001Q169.137 71.7 168.5805 71.7Q167.84550000000002 71.7 167.28375 72.03075000000001Q166.722 72.3615 166.40175 72.9495Q166.0815 73.5375 166.0815 74.3145Q166.0815 74.892 166.26525 75.38024999999999Q166.449 75.8685 166.77975 76.215Q167.1105 76.5615 167.5725 76.75575Q168.0345 76.95 168.5805 76.95Z M176.7075 78.0V70.65H177.91500000000002V78.0ZM177.537 78.0V76.8975H181.38V78.0Z  M190.85100000000003 74.9235Q190.51500000000001 74.9235 190.29975000000002 74.69775Q190.08450000000002 74.472 190.08450000000002 74.1465Q190.08450000000002 73.8105 190.29975000000002 73.59Q190.51500000000001 73.3695 190.85100000000003 73.3695Q191.187 73.3695 191.40225 73.59Q191.6175 73.8105 191.6175 74.1465Q191.6175 74.472 191.40225 74.69775Q191.187 74.9235 190.85100000000003 74.9235Z  M200.81550000000001 78.0V70.65H202.02300000000002V78.0ZM201.645 74.85V73.7475H205.383V74.85ZM201.645 71.7525V70.65H205.56150000000002V71.7525Z M209.3625 78.0 212.3865 70.65H213.22650000000002L216.2295 78.0H214.9275L212.5755 72.0465H213.0165L210.6435 78.0ZM210.8535 76.5825V75.5325H214.749V76.5825Z M220.42950000000002 78.0V70.65H221.63700000000003V78.0Z M228.4305 78.105Q227.559 78.105 226.95 77.78999999999999Q226.341 77.475 225.858 76.866L226.67700000000002 76.047Q226.9815 76.488 227.4015 76.73474999999999Q227.82150000000001 76.9815 228.4725 76.9815Q229.0815 76.9815 229.44375000000002 76.7295Q229.806 76.4775 229.806 76.0365Q229.806 75.669 229.61700000000002 75.43799999999999Q229.428 75.207 229.11825 75.05475Q228.8085 74.9025 228.43575 74.78175Q228.06300000000002 74.661 227.69025 74.50874999999999Q227.3175 74.3565 227.00775 74.12549999999999Q226.698 73.8945 226.50900000000001 73.52699999999999Q226.32000000000002 73.1595 226.32000000000002 72.5925Q226.32000000000002 71.9415 226.64025 71.48475Q226.9605 71.028 227.50650000000002 70.7865Q228.0525 70.545 228.7245 70.545Q229.449 70.545 230.02125 70.82849999999999Q230.5935 71.112 230.9505 71.553L230.13150000000002 72.372Q229.81650000000002 72.015 229.47525000000002 71.84174999999999Q229.13400000000001 71.6685 228.693 71.6685Q228.14700000000002 71.6685 227.83725 71.889Q227.5275 72.1095 227.5275 72.5085Q227.5275 72.8445 227.7165 73.04925Q227.90550000000002 73.254 228.21525000000003 73.39574999999999Q228.525 73.5375 228.89775 73.6635Q229.2705 73.7895 229.64325000000002 73.947Q230.01600000000002 74.1045 230.32575000000003 74.35125Q230.6355 74.598 230.8245 74.9865Q231.01350000000002 75.375 231.01350000000002 75.963Q231.01350000000002 76.95 230.31525000000002 77.5275Q229.61700000000002 78.105 228.4305 78.105Z M234.82500000000002 78.0 237.84900000000002 70.65H238.68900000000002L241.692 78.0H240.39000000000001L238.038 72.0465H238.479L236.106 78.0ZM236.316 76.5825V75.5325H240.2115V76.5825Z M245.892 78.0V70.65H247.0995V78.0ZM246.7215 78.0V76.8975H250.56449999999998V78.0Z M254.27100000000002 78.0 257.295 70.65H258.135L261.13800000000003 78.0H259.836L257.484 72.0465H257.925L255.552 78.0ZM255.762 76.5825V75.5325H259.6575V76.5825Z M266.1675 78.0V76.95H268.278Q268.83450000000005 76.95 269.139 76.6035Q269.44350000000003 76.257 269.44350000000003 75.8055Q269.44350000000003 75.501 269.307 75.2385Q269.1705 74.976 268.908 74.8185Q268.6455 74.661 268.278 74.661H266.1675V73.611H268.09950000000003Q268.572 73.611 268.8555 73.3695Q269.139 73.128 269.139 72.6555Q269.139 72.18299999999999 268.8555 71.94149999999999Q268.572 71.7 268.09950000000003 71.7H266.1675V70.65H268.13100000000003Q268.8765 70.65 269.37 70.923Q269.86350000000004 71.196 270.105 71.6265Q270.34650000000005 72.057 270.34650000000005 72.5505Q270.34650000000005 73.128 270.02625 73.569Q269.706 74.01 269.0865 74.283L269.18100000000004 73.905Q269.874 74.1885 270.26250000000005 74.703Q270.651 75.2175 270.651 75.9105Q270.651 76.4775 270.37275 76.95Q270.09450000000004 77.4225 269.55375000000004 77.71125Q269.01300000000003 78.0 268.2255 78.0ZM265.338 78.0V70.65H266.5455V78.0Z M274.473 78.0 277.497 70.65H278.337L281.34000000000003 78.0H280.038L277.686 72.0465H278.127L275.754 78.0ZM275.964 76.5825V75.5325H279.8595V76.5825Z M286.3695 78.0V76.8975H288.30150000000003Q289.0575 76.8975 289.62975 76.572Q290.202 76.2465 290.52225 75.66375Q290.84250000000003 75.081 290.84250000000003 74.3145Q290.84250000000003 73.5585 290.51700000000005 72.981Q290.1915 72.4035 289.61925 72.078Q289.047 71.7525 288.30150000000003 71.7525H286.3695V70.65H288.333Q289.13100000000003 70.65 289.81350000000003 70.92825Q290.49600000000004 71.2065 291.00525000000005 71.70525Q291.5145 72.204 291.798 72.87074999999999Q292.0815 73.5375 292.0815 74.325Q292.0815 75.102 291.798 75.774Q291.5145 76.446 291.0105 76.94475Q290.5065 77.4435 289.824 77.72175Q289.1415 78.0 288.35400000000004 78.0ZM285.54 78.0V70.65H286.7475V78.0Z"/></svg>
+
+<div class="meta"><span>Network expansion study</span><span>Lahore · Karachi · Islamabad</span><span>December 2026</span></div>
+<h1>Brevo beyond Faisalabad: a four-campus network</h1>
+<p>Should Brevo open its own campuses in Lahore, Karachi and Islamabad, when, on what conditions, and how much money from investors would it take? Prepared for the founder, the Board and prospective investors.</p>
+</div></header>
+<div class="wrap">
+<nav><ol>
+<li><a href="#s1">Summary</a></li><li><a href="#s2">The 5% fee cap</a></li><li><a href="#s3">The three cities</a></li><li><a href="#s4">Order and opening rules</a></li>
+<li><a href="#s5">Group financials</a></li><li><a href="#s6">What makes it investable</a></li><li><a href="#s7">One at a time or all at once</a></li>
+<li><a href="#s8">Funding and investors</a></li><li><a href="#s9">Central office</a></li><li><a href="#s10">Brand across cities</a></li><li><a href="#s11">Risks</a></li><li><a href="#s12">Decisions and next steps</a></li>
+</ol></nav>
+<main>
+
+<section id="s1"><span class="num">01</span><h2>Summary and recommendation</h2>
+<div class="verdict">
+<p><b>Yes, Brevo can become a four-campus network, but only one campus at a time, and only if each new campus is cheaper to run than today's estimates assume.</b></p>
+<p>On today's estimates the network needs about PKR 134 crore at its low point and has barely paid back by 2041-42. That is not yet a case investors would back.</p>
+<p>The <b>target plan</b> fixes this with three conditions: fees about 10% higher in the big cities than first estimated, rent about 10% lower, and leases that rise no more than 5% a year. The network then needs PKR 114 crore at its low point in 2032-33, of which about PKR 104 crore must come from investors. It pays back in 2038-39 and earns a 20% operating margin at full size.</p>
+<p><b>Recommendation:</b> open Lahore in 2030, Karachi in 2031 and Islamabad in 2032, each only after the campus before it passes the opening rules in section 4. Start talking to investors in 2029, once Faisalabad's first two admission rounds are known.</p>
+</div>
+<div class="kpis">
+<div class="kpi"><b>114 cr</b><span>Peak funding need, target plan (2032-33)</span></div>
+<div class="kpi"><b>104 cr</b><span>From investors, beyond the owner's PKR 10 crore</span></div>
+<div class="kpi"><b>2038-39</b><span>Group pays back its cash</span></div>
+<div class="kpi"><b>3,432</b><span>Students across four campuses at full size</span></div>
+</div>
+<p class="note">PKR crore = 10 million rupees. All figures are nominal (inflated) rupees. City costs and fees are planning estimates to be replaced with local quotes.</p>
+</section>
+
+<section id="s2"><span class="num">02</span><h2>The 5% fee cap changes the arithmetic</h2>
+<p>All three provinces limit how much a private school can raise fees for existing students each year. Sindh's 5% limit was upheld by the Supreme Court in 2019. In Punjab, the Lahore High Court struck down an 8% rise in 2020 and allowed 5%. In Islamabad, PEIRA (the regulator) allows 5%, and up to 8% only with justification. A new campus can set its own opening fees, but after that its fees can rise only about 5% a year.</p>
+<p>The approved Faisalabad study assumed 7% fee rises a year with salaries rising 8% and rent 10%. Under a 5% cap, with costs rising faster than fees, Faisalabad would never pay back. If salary rises are held at 6% and rent escalation at 7%, Faisalabad's result is the same as approved.</p>
+<div class="tw"><table><thead><tr><th>Faisalabad campus on its own</th><th>Peak cash need<small>PKR crore</small></th><th>Pays back</th><th>Operating margin<small>year 10</small></th></tr></thead><tbody><tr><td>Faisalabad study as approved: 7% fee increases, 8% salaries, 10% rent</td><td class='n'>20.8</td><td>2035-36</td><td class='n'>20%</td></tr><tr><td>Fees capped at 5%, costs as in the approved study</td><td class='n'>21.1</td><td>after 2041-42</td><td class='n'>5%</td></tr><tr><td>Fees capped at 5%, salaries 6%, rent 7%, other costs 6%</td><td class='n'>20.8</td><td>2035-36</td><td class='n'>21%</td></tr></tbody></table></div>
+<p><b>What this means:</b> every Brevo campus must keep pay rises and rent escalation close to the fee cap. This becomes a standing rule for the Board. The network plan uses 5% fee rises, 6% salary rises, 7% rent escalation (5% in the target plan) and 6% for other costs. The Faisalabad model should be updated to the same rule.</p>
+</section>
+
+<section id="s3"><span class="num">03</span><h2>The three cities</h2>
+<div class="cards">
+<div class="card"><h4>Lahore · second campus, 2030-31</h4><p>The largest premium-school market in Punjab, two hours from Faisalabad, same regulator and paperwork. Toughest competition (Beaconhouse, The City School, Lahore Grammar School, Roots and others), so Brevo must arrive with Faisalabad's results to show. Look at growing family areas such as DHA, Johar Town, Bahria Town and Lake City.</p></div>
+<div class="card"><h4>Karachi · third campus, 2031-32</h4><p>Pakistan's biggest city and the founder's home ground: staff, landlords and parent networks are known. Deenway's three Karachi branches mean the Brevo site must sit away from their catchments so the two brands do not compete. Sindh's 5% fee cap is the firmest of the three provinces; registration is with Sindh's Directorate of Inspection and Registration of Private Institutions.</p></div>
+<div class="card"><h4>Islamabad · fourth campus, 2032-33</h4><p>Higher family incomes and strong demand for values-led schooling, with established competitors (Beaconhouse, The City School, Roots, Headstart). A smaller city, so the plan assumes 10% fewer students than Faisalabad. Rents are the highest of the four. Look at newer sectors and housing schemes where young families are moving.</p></div>
+<div class="card"><h4>Why not Peshawar now</h4><p>The values fit is strong, but fewer families can pay Brevo's fees and transport and security add cost. Keep it as a fifth-campus option once the network is proven.</p></div>
+</div>
+<h3>City factors used, compared with Faisalabad</h3>
+<div class="tw"><table><thead><tr><th>Factor</th><th>Faisalabad</th><th>Lahore</th><th>Karachi</th><th>Islamabad</th></tr></thead><tbody><tr><td>Fee level</td><td class='n'>1.00×</td><td class='n'>1.20×</td><td class='n'>1.20×</td><td class='n'>1.30×</td></tr><tr><td>Building rent</td><td class='n'>1.00×</td><td class='n'>1.60×</td><td class='n'>1.70×</td><td class='n'>1.80×</td></tr><tr><td>Salaries</td><td class='n'>1.00×</td><td class='n'>1.15×</td><td class='n'>1.20×</td><td class='n'>1.20×</td></tr><tr><td>Fit-out and equipment</td><td class='n'>1.00×</td><td class='n'>1.10×</td><td class='n'>1.15×</td><td class='n'>1.15×</td></tr><tr><td>Enrolment</td><td class='n'>1.00×</td><td class='n'>1.00×</td><td class='n'>1.00×</td><td class='n'>0.90×</td></tr><tr><td>Marketing</td><td class='n'>1.00×</td><td class='n'>1.30×</td><td class='n'>1.30×</td><td class='n'>1.20×</td></tr></tbody></table></div>
+<p class="note">Base estimates. The target plan raises big-city fees a further 10% and lowers rent 10%. Replace every factor with a survey of ten comparable schools and three property quotes per city before deciding.</p>
+<h3>Indicative first-year monthly tuition, target plan</h3>
+<div class="tw"><table><thead><tr><th>Campus (opening year)</th><th>Junior<small>Grades 3-5, PKR</small></th><th>Middle<small>Grades 6-8, PKR</small></th><th>O Level<small>PKR</small></th></tr></thead><tbody><tr><td>Faisalabad (2028-29)</td><td class='n'>19,500</td><td class='n'>23,000</td><td class='n'>27,500</td></tr><tr><td>Lahore (2030-31)</td><td class='n'>29,500</td><td class='n'>35,000</td><td class='n'>41,500</td></tr><tr><td>Karachi (2031-32)</td><td class='n'>31,500</td><td class='n'>37,000</td><td class='n'>44,500</td></tr><tr><td>Islamabad (2032-33)</td><td class='n'>36,500</td><td class='n'>43,000</td><td class='n'>51,500</td></tr></tbody></table></div>
+</section>
+
+<section id="s4"><span class="num">04</span><h2>Order and opening rules</h2>
+<div class="tl">
+<div><b>April 2028</b>Faisalabad opens.</div>
+<div><b>March 2029</b>Lahore decision, after Faisalabad's second admission round. Sign the Lahore lease only if the rules below are met.</div>
+<div><b>April 2030</b>Lahore opens. Karachi decision follows Lahore's first admission round.</div>
+<div><b>April 2031</b>Karachi opens.</div>
+<div><b>April 2032</b>Islamabad opens, if Lahore and Karachi are on plan.</div>
+</div>
+<h3>A new campus opens only when all of these are true</h3>
+<ol class="gate">
+<li><span>The newest campus has at least 90% of its planned students for two admission rounds running (Faisalabad: 270 in year 1, 405 in year 2).</span></li>
+<li><span>Fee collection is at least 95%, and fewer than 8% of students leave each year.</span></li>
+<li><span>Every open campus covers its running costs by its third year, and the group is on or ahead of the cash plan.</span></li>
+<li><span>Parents rate the school at least 85% satisfied in the annual survey, and Cambridge checkpoint results are at or above the benchmark.</span></li>
+<li><span>The new campus principal has worked at least a year in an open Brevo campus, and 60% of senior teachers are hired.</span></li>
+<li><span>All the money the new campus needs, up to its own lowest cash point, is committed before the lease is signed.</span></li>
+<li><span>The lease is at least 10 years, rises no more than 10% every two years, and the deposit is no more than six months' rent.</span></li>
+<li><span>The provincial registration and the fee schedule are approved before admissions open.</span></li>
+</ol>
+</section>
+
+<section id="s5"><span class="num">05</span><h2>Group financials</h2>
+<p>Cumulative group cash, PKR crore. The target plan is the base case for every line below. Worst and best use the Faisalabad study's worst and best enrolment and fee levels for every campus.</p>
+<svg viewBox="0 0 760 300" class="chart" role="img" aria-label="Cumulative group cash flow in PKR crore, 2027-28 to 2041-42"><line x1="54" x2="754" y1="266.0" y2="266.0" class="gr"/><text x="46" y="270.0" text-anchor="end" class="ax">-250</text><line x1="54" x2="754" y1="238.0" y2="238.0" class="gr"/><text x="46" y="242.0" text-anchor="end" class="ax">-200</text><line x1="54" x2="754" y1="210.0" y2="210.0" class="gr"/><text x="46" y="214.0" text-anchor="end" class="ax">-150</text><line x1="54" x2="754" y1="182.0" y2="182.0" class="gr"/><text x="46" y="186.0" text-anchor="end" class="ax">-100</text><line x1="54" x2="754" y1="154.0" y2="154.0" class="gr"/><text x="46" y="158.0" text-anchor="end" class="ax">-50</text><line x1="54" x2="754" y1="126.0" y2="126.0" class="gr zero"/><text x="46" y="130.0" text-anchor="end" class="ax">0</text><line x1="54" x2="754" y1="98.0" y2="98.0" class="gr"/><text x="46" y="102.0" text-anchor="end" class="ax">50</text><line x1="54" x2="754" y1="70.0" y2="70.0" class="gr"/><text x="46" y="74.0" text-anchor="end" class="ax">100</text><line x1="54" x2="754" y1="42.0" y2="42.0" class="gr"/><text x="46" y="46.0" text-anchor="end" class="ax">150</text><line x1="54" x2="754" y1="14.0" y2="14.0" class="gr"/><text x="46" y="18.0" text-anchor="end" class="ax">200</text><polyline points="54.0,133.0 103.7,135.0 153.4,148.1 203.1,161.4 252.9,175.0 302.6,172.5 352.3,161.1 402.0,143.8 451.7,124.6 501.4,103.4 551.1,81.6 600.9,59.3 650.6,36.5 700.3,14.0 750.0,14.0" fill="none" stroke="var(--pos)" stroke-width="2.6" stroke-dasharray="6 5"/><text x="752" y="8.0" text-anchor="end" class="ax" style="fill:var(--pos);font-weight:600">Target, best</text><polyline points="54.0,133.1 103.7,135.9 153.4,150.2 203.1,166.2 252.9,184.7 302.6,189.8 352.3,186.6 402.0,175.4 451.7,159.2 501.4,142.0 551.1,126.1 600.9,109.2 650.6,91.8 700.3,74.1 750.0,56.1" fill="none" stroke="var(--claret)" stroke-width="2.6" /><text x="752" y="50.1" text-anchor="end" class="ax" style="fill:var(--claret);font-weight:600">Target plan</text><polyline points="54.0,133.1 103.7,135.9 153.4,150.4 203.1,167.7 252.9,188.9 302.6,198.4 352.3,201.0 402.0,196.9 451.7,189.2 501.4,179.1 551.1,168.1 600.9,156.8 650.6,145.8 700.3,136.4 750.0,128.8" fill="none" stroke="var(--gold)" stroke-width="2.6" /><text x="752" y="122.8" text-anchor="end" class="ax" style="fill:var(--gold);font-weight:600">Base estimates</text><polyline points="54.0,133.3 103.7,137.5 153.4,153.9 203.1,174.8 252.9,201.6 302.6,218.7 352.3,230.1 402.0,235.5 451.7,238.0 501.4,238.6 551.1,238.9 600.9,239.2 650.6,240.1 700.3,241.8 750.0,244.6" fill="none" stroke="var(--neg)" stroke-width="2.6" stroke-dasharray="6 5"/><text x="752" y="238.6" text-anchor="end" class="ax" style="fill:var(--neg);font-weight:600">Target, worst</text><text x="54.0" y="288" text-anchor="middle" class="ax">2027</text><text x="153.4" y="288" text-anchor="middle" class="ax">2029</text><text x="252.9" y="288" text-anchor="middle" class="ax">2031</text><text x="352.3" y="288" text-anchor="middle" class="ax">2033</text><text x="451.7" y="288" text-anchor="middle" class="ax">2035</text><text x="551.1" y="288" text-anchor="middle" class="ax">2037</text><text x="650.6" y="288" text-anchor="middle" class="ax">2039</text><text x="750.0" y="288" text-anchor="middle" class="ax">2041</text></svg>
+<p class="note">In the worst case the network never recovers. That is why the opening rules matter: in the worst case, the rules stop expansion after Faisalabad, and the most at risk is Faisalabad's own PKR 39 crore.</p>
+<h3>Target plan, year by year</h3>
+<div class="tw"><table class="yt half"><thead><tr><th>PKR crore</th><th>2027-28</th><th>2028-29</th><th>2029-30</th><th>2030-31</th><th>2031-32</th><th>2032-33</th><th>2033-34</th><th>2034-35</th></tr></thead><tbody><tr class=""><td>Students</td><td class="">0</td><td class="">300</td><td class="">450</td><td class="">880</td><td class="">1,440</td><td class="">2,080</td><td class="">2,505</td><td class="">2,852</td></tr><tr class=""><td>Revenue</td><td class="">0.0</td><td class="">9.1</td><td class="">13.1</td><td class="">31.5</td><td class="">56.7</td><td class="">89.7</td><td class="">113.3</td><td class="">136.9</td></tr><tr class=""><td>Central office</td><td class="">-0.0</td><td class="">-0.0</td><td class="neg">-3.5</td><td class="neg">-4.3</td><td class="neg">-5.2</td><td class="neg">-5.7</td><td class="neg">-6.1</td><td class="neg">-6.6</td></tr><tr class="b"><td>Operating profit (EBITDA)</td><td class="neg">-4.0</td><td class="neg">-3.4</td><td class="neg">-10.6</td><td class="neg">-13.2</td><td class="neg">-13.5</td><td class="neg">-2.9</td><td class="">10.3</td><td class="">22.2</td></tr><tr class=""><td>Net profit after tax</td><td class="neg">-4.0</td><td class="neg">-4.1</td><td class="neg">-11.5</td><td class="neg">-15.6</td><td class="neg">-17.1</td><td class="neg">-8.3</td><td class="">4.3</td><td class="">15.8</td></tr><tr class=""><td>Capital investment and deposits</td><td class="neg">-8.6</td><td class="neg">-1.6</td><td class="neg">-15.0</td><td class="neg">-15.5</td><td class="neg">-19.4</td><td class="neg">-6.2</td><td class="neg">-4.5</td><td class="neg">-2.2</td></tr><tr class="b"><td>Free cash flow</td><td class="neg">-12.6</td><td class="neg">-5.0</td><td class="neg">-25.5</td><td class="neg">-28.7</td><td class="neg">-32.9</td><td class="neg">-9.1</td><td class="">5.7</td><td class="">20.0</td></tr><tr class="b"><td>Cumulative cash flow</td><td class="neg">-12.6</td><td class="neg">-17.6</td><td class="neg">-43.2</td><td class="neg">-71.8</td><td class="neg">-104.8</td><td class="neg">-113.9</td><td class="neg">-108.1</td><td class="neg">-88.2</td></tr></tbody></table></div><div class="tw"><table class="yt half"><thead><tr><th>PKR crore</th><th>2035-36</th><th>2036-37</th><th>2037-38</th><th>2038-39</th><th>2039-40</th><th>2040-41</th><th>2041-42</th></tr></thead><tbody><tr class=""><td>Students</td><td class="">3,101</td><td class="">3,272</td><td class="">3,357</td><td class="">3,404</td><td class="">3,423</td><td class="">3,432</td><td class="">3,432</td></tr><tr class=""><td>Revenue</td><td class="">157.1</td><td class="">174.3</td><td class="">187.4</td><td class="">199.3</td><td class="">210.0</td><td class="">221.1</td><td class="">232.0</td></tr><tr class=""><td>Central office</td><td class="neg">-7.1</td><td class="neg">-7.7</td><td class="neg">-8.3</td><td class="neg">-9.0</td><td class="neg">-9.7</td><td class="neg">-10.5</td><td class="neg">-11.3</td></tr><tr class="b"><td>Operating profit (EBITDA)</td><td class="">31.3</td><td class="">37.7</td><td class="">41.3</td><td class="">43.7</td><td class="">45.2</td><td class="">46.4</td><td class="">46.9</td></tr><tr class=""><td>Net profit after tax</td><td class="">25.0</td><td class="">26.6</td><td class="">24.5</td><td class="">26.0</td><td class="">26.8</td><td class="">27.3</td><td class="">27.3</td></tr><tr class=""><td>Capital investment and deposits</td><td class="neg">-2.4</td><td class="neg">-2.6</td><td class="neg">-2.8</td><td class="neg">-3.0</td><td class="neg">-3.3</td><td class="neg">-3.5</td><td class="neg">-3.8</td></tr><tr class="b"><td>Free cash flow</td><td class="">28.9</td><td class="">30.6</td><td class="">28.5</td><td class="">30.1</td><td class="">31.0</td><td class="">31.7</td><td class="">32.0</td></tr><tr class="b"><td>Cumulative cash flow</td><td class="neg">-59.2</td><td class="neg">-28.6</td><td class="neg">-0.1</td><td class="">30.0</td><td class="">61.0</td><td class="">92.7</td><td class="">124.7</td></tr></tbody></table></div>
+<h3>Each campus, target plan</h3>
+<div class="tw"><table><thead><tr><th>Campus</th><th>First teaching year</th><th>Own peak cash need<small>PKR crore</small></th><th>Students<small>year 5</small></th><th>Revenue<small>year 5, PKR crore</small></th><th>Operating margin<small>year 5</small></th><th>Covers running costs</th><th>Pays back its own cash</th></tr></thead><tbody><tr><td>Faisalabad</td><td>2028-29</td><td class='n'>20.7</td><td class='n'>780</td><td class='n'>26.3</td><td class='n'>21%</td><td>2030-31</td><td>2034-35</td></tr><tr><td>Lahore</td><td>2030-31</td><td class='n'>25.8</td><td class='n'>780</td><td class='n'>39.7</td><td class='n'>28%</td><td>2032-33</td><td>2035-36</td></tr><tr><td>Karachi</td><td>2031-32</td><td class='n'>31.1</td><td class='n'>780</td><td class='n'>42.5</td><td class='n'>24%</td><td>2033-34</td><td>2037-38</td></tr><tr><td>Islamabad</td><td>2032-33</td><td class='n'>33.8</td><td class='n'>702</td><td class='n'>44.3</td><td class='n'>24%</td><td>2034-35</td><td>2038-39</td></tr></tbody></table></div>
+<h3>Each campus, base estimates</h3>
+<div class="tw"><table><thead><tr><th>Campus</th><th>First teaching year</th><th>Own peak cash need<small>PKR crore</small></th><th>Students<small>year 5</small></th><th>Revenue<small>year 5, PKR crore</small></th><th>Operating margin<small>year 5</small></th><th>Covers running costs</th><th>Pays back its own cash</th></tr></thead><tbody><tr><td>Faisalabad</td><td>2028-29</td><td class='n'>20.8</td><td class='n'>780</td><td class='n'>26.3</td><td class='n'>20%</td><td>2030-31</td><td>2034-35</td></tr><tr><td>Lahore</td><td>2030-31</td><td class='n'>30.3</td><td class='n'>780</td><td class='n'>36.1</td><td class='n'>18%</td><td>2032-33</td><td>2037-38</td></tr><tr><td>Karachi</td><td>2031-32</td><td class='n'>36.7</td><td class='n'>780</td><td class='n'>38.6</td><td class='n'>13%</td><td>2034-35</td><td>2040-41</td></tr><tr><td>Islamabad</td><td>2032-33</td><td class='n'>40.1</td><td class='n'>702</td><td class='n'>40.3</td><td class='n'>14%</td><td>2035-36</td><td>2041-42</td></tr></tbody></table></div>
+</section>
+
+<section id="s6"><span class="num">06</span><h2>What makes it investable</h2>
+<p>Indicative value in 2041-42 as a multiple of the peak money put in. Value is six times that year's operating profit, plus or minus the cash position. Each bar changes one thing from the base estimates; the last bar is the target plan.</p>
+<div class="bars"><div class="bar"><span>Base plan</span><i><b style="width:20%"></b></i><em>0.9×</em><small>pays back after 2041-42</small></div><div class="bar"><span>Rent escalation 5% a year (10% every two years)</span><i><b style="width:30%"></b></i><em>1.4×</em><small>pays back 2041-42</small></div><div class="bar"><span>Salary increases 5% instead of 6%</span><i><b style="width:38%"></b></i><em>1.7×</em><small>pays back 2040-41</small></div><div class="bar"><span>Fees 10% higher in the three big cities</span><i><b style="width:57%"></b></i><em>2.6×</em><small>pays back 2038-39</small></div><div class="bar"><span>Rent 20% lower in the big cities (smaller plot, longer lease)</span><i><b style="width:35%"></b></i><em>1.6×</em><small>pays back 2040-41</small></div><div class="bar"><span>Fee increases of 7% approved by the regulator</span><i><b style="width:100%"></b></i><em>4.6×</em><small>pays back 2038-39</small></div><div class="bar"><span>Three campuses only (no Islamabad)</span><i><b style="width:20%"></b></i><em>0.9×</em><small>pays back 2041-42</small></div><div class="bar"><span>Target plan (fees +10%, rent -10%, 5% rent escalation)</span><i><b style="width:77%"></b></i><em>3.6×</em><small>pays back 2038-39</small></div></div>
+<p>Three findings stand out. Fees and rent in the big cities move the result far more than anything else, so the fee survey and the property search are the most important work before Lahore. Salary rises above the fee cap slowly destroy the margin. And a fourth campus adds value only if all four run well. With three campuses and base costs, the network does no better than with four.</p>
+<p class="note">If regulators approve 7% fee rises (possible in Punjab and Islamabad with justification, not in Sindh), the result improves sharply, but the plan must not depend on it.</p>
+</section>
+
+<section id="s7"><span class="num">07</span><h2>One at a time, or all at once?</h2>
+<div class="tw"><table><thead><tr><th>Case</th><th>One at a time<small>peak need, PKR crore</small></th><th>All four in 2028<small>peak need, PKR crore</small></th></tr></thead><tbody>
+<tr><td>Best</td><td class="n">100</td><td class="n">91</td></tr>
+<tr><td>Base estimates</td><td class="n">134</td><td class="n">111</td></tr>
+<tr><td>Worst</td><td class="n">39<small> (rules stop after Faisalabad)</small></td><td class="n">341</td></tr>
+</tbody></table></div>
+<p>On paper, opening all four together needs a little less money in the base case, because the later campuses do not suffer five years of rising prices. But it bets about PKR 341 crore before a single campus has shown that parents choose Brevo. It also needs four principals, four leadership teams and about 115 teachers hired in the same year. Opening one campus at a time costs a little more, and the most it can lose is about PKR 39 crore.</p>
+</section>
+
+<section id="s8"><span class="num">08</span><h2>Funding and investors</h2>
+<p>Under the target plan the owner's PKR 10 crore covers Faisalabad's start. After that, new money is needed each year until 2032-33:</p>
+<div class="tw"><table><thead><tr><th>Year</th><th>New money that year<small>PKR crore</small></th><th>Total from investors so far<small>PKR crore</small></th></tr></thead><tbody><tr><td>2027-28</td><td class='n'>2.6</td><td class='n'>2.6</td></tr><tr><td>2028-29</td><td class='n'>5.0</td><td class='n'>7.6</td></tr><tr><td>2029-30</td><td class='n'>25.5</td><td class='n'>33.2</td></tr><tr><td>2030-31</td><td class='n'>28.7</td><td class='n'>61.8</td></tr><tr><td>2031-32</td><td class='n'>32.9</td><td class='n'>94.8</td></tr><tr><td>2032-33</td><td class='n'>9.1</td><td class='n'>103.9</td></tr></tbody></table></div>
+<h3>Suggested structure</h3>
+<ul>
+<li><b>One holding company</b> (for example Brevo Schools (Private) Limited) owns every campus, the brand and the central office. Investors buy shares in the holding company, not in single campuses, so a weaker campus is carried by stronger ones and tax losses offset profits.</li>
+<li><b>Raise in rounds tied to the opening rules.</b> First round in 2029 for Lahore and the central office. Second round in 2030-31 for Karachi and Islamabad. Each round is priced on proven results, so the founder gives up less of the company.</li>
+<li><b>Shariah-compliant finance for buildings and equipment.</b> Ijarah (leasing) for equipment and diminishing musharaka for fit-out can lower the shares sold, and suit a values-led brand. Discuss with Islamic banks.</li>
+<li><b>Investor seats on the Board</b> in proportion to their shares, with the founder keeping the Tarbiyah and values decisions in a reserved-matters clause.</li>
+<li><b>Who to approach:</b> Pakistani family offices and business families, overseas Pakistanis, education and impact investors, and later development finance institutions once three campuses are running.</li>
+</ul>
+<p>Indicative value in 2041-42 under the target plan is about PKR 406 crore, about 3.6 times the peak money put in. This is a planning signal, not a valuation; investors will judge it on Faisalabad's real results.</p>
+</section>
+
+<section id="s9"><span class="num">09</span><h2>Central office</h2>
+<p>A network needs a small team that keeps every campus the same: curriculum and Tarbiyah programme, teacher academy and recruitment, admissions and brand, finance and fees, quality inspections, and IT and the school management system. The plan starts it in 2029-30, a year before Lahore opens, at PKR 2.5 crore a year plus PKR 0.5 crore for each campus, rising 8% a year, with a PKR 1.5 crore one-off for systems and the academy. It costs about 5% of group revenue at full size.</p>
+<p>The Faisalabad campus becomes the training campus: every new principal and senior teacher spends time there before their campus opens.</p>
+</section>
+
+<section id="s10"><span class="num">10</span><h2>The brand across cities</h2>
+<ul>
+<li>The crest stays the same everywhere. Faisalabad's Ghanta Ghar becomes the founding campus story, the way a university keeps its founding building in its crest.</li>
+<li>The line under the wordmark changes by campus: SCHOOL · LAHORE, SCHOOL · KARACHI, SCHOOL · ISLAMABAD.</li>
+<li>Uniform, stationery, signage and social templates carry over unchanged, so set-up costs fall with each campus.</li>
+<li>In Karachi, keep Brevo fully separate from Deenway: separate site, staff, social accounts and admissions team.</li>
+<li>Trademark: the one national filing at IPO Pakistan covers every city. Check the conflict risk with the existing Brevo email-marketing brand before the network grows.</li>
+</ul>
+</section>
+
+<section id="s11"><span class="num">11</span><h2>Risks</h2>
+<div class="tw"><table class="risk"><thead><tr><th>Risk</th><th>Level</th><th>Response</th></tr></thead><tbody>
+<tr><td>Faisalabad fills slower than planned</td><td><span class="pill h">High</span></td><td>The opening rules stop expansion. No lease is signed elsewhere until two good admission rounds.</td></tr>
+<tr><td>Costs rise faster than the 5% fee cap</td><td><span class="pill h">High</span></td><td>Board rule: pay rises close to the fee cap. Leases rise no more than 10% every two years. Review each year.</td></tr>
+<tr><td>Big-city rents and fees differ from estimates</td><td><span class="pill h">High</span></td><td>Fee survey and three property quotes per city before any decision; rerun the model.</td></tr>
+<tr><td>Not enough good principals and teachers</td><td><span class="pill mid">Medium</span></td><td>Teacher academy at Faisalabad; recruit the next principal a year early.</td></tr>
+<tr><td>Investors slower to commit than planned</td><td><span class="pill mid">Medium</span></td><td>Each campus's money is committed before its lease; Islamic finance for fit-out; delay a campus rather than open under-funded.</td></tr>
+<tr><td>Quality and values drift as the network grows</td><td><span class="pill mid">Medium</span></td><td>Central quality inspections, one Tarbiyah programme, parent surveys; values decisions reserved for the founder and Board.</td></tr>
+<tr><td>Rules change in one province</td><td><span class="pill l">Low</span></td><td>Legal review in each province before entry; the holding company spreads the risk.</td></tr>
+</tbody></table></div>
+</section>
+
+<section id="s12"><span class="num">12</span><h2>Decisions and next steps</h2>
+<h3>Decisions for the founder and Board</h3>
+<ol class="l">
+<li>Adopt the opening rules in section 4 as Board policy.</li>
+<li>Adopt the cost rule: pay rises and rent escalation close to the 5% fee cap, and update the Faisalabad model to match.</li>
+<li>Approve the order Lahore, Karachi, Islamabad, with Peshawar as a later option.</li>
+<li>Approve setting up the holding company before the first investor round.</li>
+</ol>
+<h3>Work for 2027-2029</h3>
+<ol class="l">
+<li>Lawyer's opinion on fee rules in Punjab, Sindh and Islamabad, including how opening fees for new classes are set.</li>
+<li>Fee survey of ten comparable schools in each of Lahore, Karachi and Islamabad.</li>
+<li>Property search: three quotes per city, with the lease terms in rule 7.</li>
+<li>Investor list and a short teaser once Faisalabad's first admission round closes.</li>
+<li>Talk to two Islamic banks about fit-out finance.</li>
+</ol>
+</section>
+
+<section><p class="src">Sources for the fee rules: Supreme Court on Sindh's 5% limit (<a href="https://www.dawn.com/news/1487774">Dawn, June 2019</a>); Lahore High Court on Punjab's 8% rise (<a href="https://dawn.com/news/1535283">Dawn, 2020</a>); PEIRA limits in Islamabad (<a href="https://www.dawn.com/news/1967362">Dawn, January 2026</a>, <a href="https://propakistani.pk/2026/01/17/annual-fee-increase-limit-set-for-private-schools/">ProPakistani, January 2026</a>). Rules change; confirm with a lawyer. The financial model is in Brevo_Network_Financial_Model.xlsx.</p></section>
+</main></div>
+</body></html>
